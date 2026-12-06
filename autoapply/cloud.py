@@ -233,7 +233,9 @@ def main():
     first_run = not prev
 
     raw = {}
-    jobs, info = feed.collect(load_search(), raw=raw)
+    t0 = time.time()
+    jobs, info = feed.collect(load_search(), raw=raw,
+                              progress=lambda done, total: print(f"  {done}/{total} boards, {time.time() - t0:.0f}s"))
     print(f"Scan: {info}")
     if prev and info["direct"] < 0.5 * len([j for j in prev.get("jobs", []) if j.get("source") != "simplify"]):
         sys.exit("Scan returned far fewer roles than last time; not publishing (likely a network problem).")

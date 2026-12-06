@@ -190,11 +190,22 @@ def parse_extra(entries):
 
 # ---------- per-ATS fetchers ----------
 
+# Set by scan(): after this time, requests fail at once so one slow or rate-limiting site
+# can't hold up the whole scan.
+DEADLINE = [None]
+
+
+class OutOfTime(Exception):
+    pass
+
+
 def _get(url, data=None, timeout=20, retries=3):
     body = json.dumps(data).encode() if data is not None else None
     req = urllib.request.Request(url, data=body, headers={
         "User-Agent": UA, "Accept": "application/json", "Content-Type": "application/json"})
     for attempt in range(retries + 1):
+        if DEADLINE[0] and time.time() > DEADLINE[0]:
+            raise OutOfTime(url)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.load(resp)
@@ -202,7 +213,8 @@ def _get(url, data=None, timeout=20, retries=3):
             if e.code not in (429, 503) or attempt == retries:
                 raise
             wait = e.headers.get("Retry-After")
-            time.sleep(float(wait) if wait and wait.isdigit() else 2 * 2 ** attempt)
+            wait = float(wait) if wait and wait.isdigit() else 2 * 2 ** attempt
+            time.sleep(min(wait, 15))
 
 
 def _iso(s):
@@ -312,7 +324,7 @@ FETCHERS = {
 
 # ---------- scan ----------
 
-def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None):
+def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None, time_limit=10 * 60):
     """Scan every board. Returns (jobs, number of boards that couldn't be read).
 
     If raw is a list, every product internship found (any term) is added to it, for the Summer 2028 watch."""
@@ -333,13 +345,22 @@ def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None)
     us_only = search.get("us_only", True)
 
     jobs, failed, done = [], 0, 0
+    DEADLINE[0] = time.time() + time_limit if time_limit else None
+    slow = {}
 
     def one(key):
         ats, slug = key
+        t0 = time.time()
         try:
             return key, list(FETCHERS[ats](slug))
+        except OutOfTime:
+            slow[ats] = slow.get(ats, 0) + 1
+            return key, None
         except Exception:
             return key, None  # board removed, renamed or rate-limited
+        finally:
+            if time.time() - t0 > 60:
+                print(f"slow board {ats}:{slug} took {time.time() - t0:.0f}s", flush=True)
 
     # Workday rate-limits across all its customers' sites, so it gets its own small pool.
     with ThreadPoolExecutor(max_workers=workers) as ex, ThreadPoolExecutor(max_workers=workday_workers) as wd:
@@ -377,4 +398,7 @@ def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None)
                     "ats": p["ats"], "sponsorship": None,
                     "date_posted": int(p["posted"]) if p["posted"] else None, "source": "direct",
                 })
+    DEADLINE[0] = None
+    if slow:
+        print(f"Out of time before reading these boards: {slow}", flush=True)
     return jobs, failed
