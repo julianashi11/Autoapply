@@ -11,6 +11,10 @@ on:
         description: "Only send a test email with the 3 newest roles"
         type: boolean
         default: false
+      test_alert:
+        description: "Only send sample Summer 2028 PM alerts (one high, one regular)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,21 +48,22 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           TEST_EMAIL: ${{ inputs.test_email }}
+          TEST_ALERT: ${{ inputs.test_alert }}
         run: python -m autoapply.cloud
       - uses: actions/configure-pages@v5
-        if: ${{ !inputs.test_email }}
+        if: ${{ !inputs.test_email && !inputs.test_alert }}
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ !inputs.test_email }}
+        if: ${{ !inputs.test_email && !inputs.test_alert }}
         with:
           path: _site
       - id: deploy
-        if: ${{ !inputs.test_email }}
+        if: ${{ !inputs.test_email && !inputs.test_alert }}
         uses: actions/deploy-pages@v4
       - name: Fail the run if the email didn't send
-        if: ${{ !inputs.test_email }}
+        if: ${{ !inputs.test_email && !inputs.test_alert }}
         run: test ! -f .email_failed || (echo "Email failed; check the RESEND_API_KEY or SMTP_USER / SMTP_PASSWORD secrets" && exit 1)
       - name: Queue the next scan (about 10 minutes after this one started)
-        if: ${{ always() && !inputs.test_email }}
+        if: ${{ always() && !inputs.test_email && !inputs.test_alert }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

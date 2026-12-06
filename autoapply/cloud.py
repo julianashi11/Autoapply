@@ -121,25 +121,21 @@ def send_resend(key, to, subject, text, html_body):
         resp.read()
 
 
-def send_email(new, site_url):
+def email_configured():
+    to, user, pw = os.environ.get("EMAIL_TO"), os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASSWORD")
+    return bool(to and (os.environ.get("RESEND_API_KEY") or (user and pw)))
+
+
+def deliver(subject, text, html_body):
+    """Sends one email through Resend or SMTP, whichever is configured."""
     to, user, pw = os.environ.get("EMAIL_TO"), os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASSWORD")
     resend_key = os.environ.get("RESEND_API_KEY")
-    if not (to and (resend_key or (user and pw))):
-        print("Email not configured (EMAIL_TO plus RESEND_API_KEY or SMTP_USER / SMTP_PASSWORD); skipping.")
-        return
-    companies = list(dict.fromkeys(j["company"] for j in sorted(new, key=lambda j: j["source"] != "direct")))
-    subject = (f"{len(new)} new internship{'s' if len(new) != 1 else ''}: "
-               + ", ".join(companies[:3]) + (f" +{len(companies) - 3} more" if len(companies) > 3 else ""))
-    text = "\n".join(f"{j['company']} | {j['title']} | {j['url']}" for j in new)
     if resend_key:
-        send_resend(resend_key, to, subject, text, email_html(new, site_url))
-        print(f"Emailed {len(new)} new roles to {to} via Resend.")
-        return
+        return send_resend(resend_key, to, subject, text, html_body)
     msg = MIMEMultipart("alternative")
     msg["Subject"], msg["From"], msg["To"] = subject, f"Autoapply <{user}>", to
-    text = "\n".join(f"{j['company']} | {j['title']} | {j['url']}" for j in new)
     msg.attach(MIMEText(text, "plain"))
-    msg.attach(MIMEText(email_html(new, site_url), "html"))
+    msg.attach(MIMEText(html_body, "html"))
     host = os.environ.get("SMTP_HOST") or ("smtp.gmail.com" if user.endswith("@gmail.com") else "smtp-mail.outlook.com"
                                             if re.search(r"@(outlook|hotmail|live)\.com$", user) else "smtp.gmail.com")
     port = int(os.environ.get("SMTP_PORT") or (465 if "gmail" in host else 587))
@@ -151,7 +147,51 @@ def send_email(new, site_url):
     with server as s:
         s.login(user, pw)
         s.sendmail(user, [a.strip() for a in to.split(",")], msg.as_string())
-    print(f"Emailed {len(new)} new roles to {to}.")
+
+
+def send_email(new, site_url):
+    if not email_configured():
+        print("Email not configured (EMAIL_TO plus RESEND_API_KEY or SMTP_USER / SMTP_PASSWORD); skipping.")
+        return
+    companies = list(dict.fromkeys(j["company"] for j in sorted(new, key=lambda j: j["source"] != "direct")))
+    subject = (f"{len(new)} new internship{'s' if len(new) != 1 else ''}: "
+               + ", ".join(companies[:3]) + (f" +{len(companies) - 3} more" if len(companies) > 3 else ""))
+    text = "\n".join(f"{j['company']} | {j['title']} | {j['url']}" for j in new)
+    deliver(subject, text, email_html(new, site_url))
+    print(f"Emailed {len(new)} new roles to {os.environ.get('EMAIL_TO')}.")
+
+
+def run_forecast(raw, site_url):
+    """Summer 2028 PM watch: writes forecast.json and sends high / regular alerts.
+
+    Returns False if an alert email failed."""
+    from . import forecast
+    prev = forecast.load_previous(site_url)
+    extra = forecast.scan_watch_boards(raw.get("boards") or set())
+    raw = dict(raw, pm_posts=(raw.get("pm_posts") or []) + extra)
+    raw["listings"] = forecast.feed_listings(raw.get("listings"))
+    data, to_alert = forecast.build(raw, prev)
+    ok = True
+    if to_alert and email_configured():
+        for level in ("high", "regular"):
+            items = [k for k in to_alert if k["level"] == level]
+            if not items:
+                continue
+            try:
+                deliver(*forecast.alert_email(level, items, site_url))
+                print(f"Sent {level} alert for {len(items)} Summer {forecast.TARGET} PM role(s).")
+            except Exception as e:
+                print(f"::error::{level} alert email failed: {e}")
+                for k in items:
+                    data["alerted"].pop(k["id"], None)
+                ok = False
+    elif to_alert:
+        print("Email not configured; Summer 2028 alerts not sent.")
+    n_open = sum(1 for w in data["watch"] if w["status"] == "open")
+    print(f"Summer {forecast.TARGET} watch: {n_open}/{len(data['watch'])} watchlist programs open, "
+          f"{len(data['postings'])} Summer {forecast.TARGET} PM postings seen.")
+    (OUT / "forecast.json").write_text(json.dumps(data, separators=(",", ":")))
+    return ok
 
 
 def test_email(site_url):
@@ -165,14 +205,35 @@ def test_email(site_url):
     send_email(jobs, site_url)
 
 
+def test_alert(site_url):
+    """Sends one sample high alert and one sample regular alert, so you can see what they look like."""
+    from . import forecast
+    if not email_configured():
+        sys.exit("No email secret is set (RESEND_API_KEY, or SMTP_USER + SMTP_PASSWORD).")
+    samples = {
+        "high": [{"company": "Google (TEST)", "title": f"Product Manager Intern, Summer {forecast.TARGET}",
+                  "url": "https://www.google.com/about/careers/applications/", "locations": ["Mountain View, CA"],
+                  "watch": "Google", "tier": "flagship"}],
+        "regular": [{"company": "Example Co (TEST)", "title": "Product Management Intern",
+                     "url": site_url + "/watch.html", "locations": ["New York, NY"], "watch": None, "tier": None}],
+    }
+    for level, items in samples.items():
+        subject, text, body = forecast.alert_email(level, items, site_url)
+        deliver("[TEST] " + subject, text, body)
+        print(f"Sent a test {level} alert.")
+
+
 def main():
     site_url = os.environ.get("SITE_URL", "").rstrip("/")
     if os.environ.get("TEST_EMAIL") == "true":
         return test_email(site_url)
+    if os.environ.get("TEST_ALERT") == "true":
+        return test_alert(site_url)
     prev = load_previous(site_url) if site_url else {}
     first_run = not prev
 
-    jobs, info = feed.collect(load_search())
+    raw = {}
+    jobs, info = feed.collect(load_search(), raw=raw)
     print(f"Scan: {info}")
     if prev and info["direct"] < 0.5 * len([j for j in prev.get("jobs", []) if j.get("source") != "simplify"]):
         sys.exit("Scan returned far fewer roles than last time; not publishing (likely a network problem).")
@@ -195,7 +256,22 @@ def main():
         print("No new roles.")
 
     OUT.mkdir(exist_ok=True)
-    shutil.copy(ROOT / "site" / "index.html", OUT / "index.html")
+    for page in ("index.html", "watch.html"):
+        shutil.copy(ROOT / "site" / page, OUT / page)
+    try:
+        if not run_forecast(raw, site_url):
+            email_failed = True
+    except Exception as e:
+        # Never let the 2028 watch break the main scan. Keep last run's file so its alert history survives.
+        print(f"::error::Summer 2028 watch failed: {e}")
+        import traceback; traceback.print_exc()
+        try:
+            from . import forecast
+            prev = forecast.load_previous(site_url)
+            if prev:
+                (OUT / "forecast.json").write_text(json.dumps(prev, separators=(",", ":")))
+        except Exception:
+            pass
     data = {"updated": int(time.time()), "info": info,
             "jobs": [public_job(j) for j in sorted(jobs, key=lambda j: -(j.get("date_posted") or 0))],
             **state}

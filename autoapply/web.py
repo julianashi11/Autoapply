@@ -107,6 +107,24 @@ def pull_cloud():
     return True
 
 
+_forecast = {"at": 0, "data": None}
+
+
+def cloud_forecast():
+    """The cloud scanner's Summer 2028 PM watch (forecast.json), cached for 2 minutes."""
+    if time.time() - _forecast["at"] > CLOUD_EVERY or not _forecast["data"]:
+        site = (load_search(load_profile()).get("site_url") or "").rstrip("/")
+        req = urllib.request.Request(f"{site}/forecast.json?t={int(time.time())}",
+                                     headers={"User-Agent": "autoapply-local", "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                _forecast.update(at=time.time(), data=json.load(resp))
+        except Exception:
+            if not _forecast["data"]:
+                raise LookupError("The Summer 2028 watch appears after the next cloud scan.")
+    return _forecast["data"]
+
+
 def scan_locally():
     def progress(done, total):
         state["progress"] = [done, total]
@@ -381,6 +399,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if method == "GET" and path in ("/", "/index.html"):
                 return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
+            if method == "GET" and path == "/watch.html":
+                return self._send(200, (ROOT / "site" / "watch.html").read_bytes(), "text/html; charset=utf-8")
+            if method == "GET" and path == "/forecast.json":
+                return self._send(200, cloud_forecast())
             if method == "GET" and path == "/api/state":
                 return self._send(200, self.api_state(conn))
             if method == "POST" and path == "/api/refresh":

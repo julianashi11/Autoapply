@@ -85,18 +85,23 @@ RELEVANT_CATEGORIES = {"Software", "Software Engineering", "Product", "Product M
                        "Data Science, AI & Machine Learning"}
 
 
-def collect(search, progress=None):
+def collect(search, progress=None, raw=None):
     """All matching postings: company job boards scanned directly, merged with the community feed.
 
-    Returns (jobs, info)."""
-    from . import direct
+    Returns (jobs, info). If raw is a dict, it gets "listings" (the whole community feed),
+    "pm_posts" (product internships of any term) and "boards", for the Summer 2028 watch."""
+    from . import direct, forecast
 
     listings = download()
     feed_jobs = list(matching(listings, search))
     boards = direct.boards_from_feed(listings, RELEVANT_CATEGORIES)
-    for extra in (direct.seed_boards(), direct.parse_extra(search.get("extra_boards"))):
+    watch = {k: v for k, v in forecast.watch_boards().items() if k[0] in direct.FETCHERS}
+    for extra in (direct.seed_boards(), watch, direct.parse_extra(search.get("extra_boards"))):
         boards.update({k: v for k, v in extra.items() if k not in boards})
-    direct_jobs, failed = direct.scan(boards, search, progress=progress)
+    pm_posts = [] if raw is not None else None
+    direct_jobs, failed = direct.scan(boards, search, progress=progress, raw=pm_posts)
+    if raw is not None:
+        raw.update(listings=listings, pm_posts=pm_posts, boards=set(boards))
 
     merged = {j["canon"]: j for j in direct_jobs}
     out = []

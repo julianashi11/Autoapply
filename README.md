@@ -43,6 +43,25 @@ Or send through a mailbox instead of Resend:
 The first run records what's already open; emails start with the next new posting.
 GitHub sometimes starts scheduled runs a few minutes late.
 
+## Summer 2028 PM watch
+
+The **Summer 2028 PM watch** tab (`watch.html` on the live page, or "2028 PM watch" in the
+local app) lists about 60 well-known product internships (big tech, consumer, AI and dev tools,
+fintech and finance, including Jane Street's Strategy and Product internship). For each one it shows:
+
+- whether its Summer 2028 posting is open yet;
+- when the Summer 2027 version opened, and so roughly when to expect the 2028 one.
+
+Each scan checks these companies' own job boards where possible, plus the community list. When a
+Summer 2028 product internship appears, you get a separate alert email:
+
+- 🚨 **High alert** (red): a program on the watchlist opened.
+- 🔔 **Regular alert** (amber): any other company posted a Summer 2028 PM internship.
+
+A posting counts as Summer 2028 when its title or tags say 2028, or when it has no year and
+appears after June 1, 2027. Edit `WATCHLIST` in `autoapply/forecast.py` to add or remove programs.
+To see what the alerts look like, run the workflow by hand with **test_alert** checked.
+
 ## Setup
 
 ```sh

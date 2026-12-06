@@ -54,6 +54,9 @@ header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var
 .dot.busy{background:var(--warn)} .dot.err{background:var(--bad);animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .iconbtn{display:inline-flex;align-items:center;gap:6px}
+.watchlink{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;font-weight:600;white-space:nowrap;
+  color:var(--bad);background:var(--bad-bg);border:1px solid color-mix(in srgb,var(--bad) 30%,transparent)}
+.watchlink:hover{text-decoration:none;filter:brightness(.97)}
 .spacer{flex:1}
 .stats{display:flex;gap:6px}
 .stat{padding:4px 11px;border-radius:999px;background:var(--soft);font-size:12.5px;color:var(--muted);white-space:nowrap}
@@ -177,6 +180,7 @@ dialog h3{margin:0 0 6px;font-size:17px}
   <div class="live" id="live"><span class="dot"></span><span id="liveText">Connecting…</span></div>
   <button id="refreshBtn" class="iconbtn" title="Ask the cloud scanner to check now"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
   <button id="addBtn" class="iconbtn primary" title="Add a posting from any job site"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add job</button>
+  <a href="/watch.html" class="watchlink" title="Summer 2028 product internship watchlist and alerts"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>2028 PM watch</a>
   <div class="spacer"></div>
   <div class="stats" id="stats"></div>
   <button id="settingsBtn" class="iconbtn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>

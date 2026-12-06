@@ -32,7 +32,11 @@ svg.i{width:15px;height:15px;flex:none;vertical-align:-2px}
 .hero{background:radial-gradient(1200px 300px at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),
   radial-gradient(900px 260px at 90% -20%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent);border-bottom:1px solid var(--line)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-.top{padding-top:28px;padding-bottom:22px}
+.top{padding-top:18px;padding-bottom:22px}
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin-bottom:18px}
+.tabs a{border-radius:8px;padding:6px 14px;color:var(--muted);font-size:13px;font-weight:500}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;
   box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
@@ -104,6 +108,7 @@ footer{color:var(--muted);font-size:12px;margin:22px 0 40px;line-height:1.6}
 </head>
 <body>
 <div class="hero"><div class="wrap top">
+  <nav class="tabs"><a href="index.html" class="on">Summer 2027 roles</a><a href="watch.html">Summer 2028 PM watch</a></nav>
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 8-8"/><path d="M8 12a4 4 0 0 1 4-4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="m12 12 6 6"/></svg></div>
     <div><h1>Internship Radar</h1><p class="tag">Summer 2027 SWE &amp; PM internships, straight from company job boards</p></div>

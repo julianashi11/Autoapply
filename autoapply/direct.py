@@ -312,8 +312,10 @@ FETCHERS = {
 
 # ---------- scan ----------
 
-def scan(boards, search, workers=24, workday_workers=4, progress=None):
-    """Scan every board. Returns (jobs, number of boards that couldn't be read)."""
+def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None):
+    """Scan every board. Returns (jobs, number of boards that couldn't be read).
+
+    If raw is a list, every product internship found (any term) is added to it, for the Summer 2028 watch."""
     term_year = int(re.search(r"20\d\d", search["term"]).group(0))
     posted_after = datetime.fromisoformat(
         str(search.get("direct_posted_after") or f"{term_year - 1}-06-01")
@@ -354,6 +356,8 @@ def scan(boards, search, workers=24, workday_workers=4, progress=None):
             for p in posts:
                 if not p.get("url") or not p.get("canon"):
                     continue
+                if raw is not None and PM_RE.search(p["title"]) and INTERN_RE.search(p["title"]):
+                    raw.append(dict(p, company=name or p["company"] or key[1].split("/")[-1].replace("-", " ").title()))
                 track = classify(p["title"], tracks)
                 if not track or exclude_title.search(p["title"]):
                     continue

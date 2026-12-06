@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2028 PM Watch</title>
+<meta name="description" content="Well-known Summer 2028 product management internships: when to expect them and which have opened.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#fff; --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e5e7ee; --soft:#f1f3f7;
+  --accent:#4f46e5; --accent2:#7c3aed; --accent-soft:#eef2ff;
+  --good:#047857; --good-bg:#ecfdf5;
+  --high:#dc2626; --high-bg:#fef2f2; --reg:#b45309; --reg-bg:#fffbeb; --flag:#7c3aed; --flag-bg:#f3e8ff;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b0d12; --panel:#151922; --ink:#e8ebf2; --ink2:#c3c9d6; --muted:#8a93a6; --line:#242a36; --soft:#1b202b;
+  --accent:#8b8cff; --accent2:#b28dff; --accent-soft:#1d2140;
+  --good:#4ade80; --good-bg:#0f2a1c;
+  --high:#f87171; --high-bg:#2c1414; --reg:#fbbf24; --reg-bg:#2a2110; --flag:#c4a1ff; --flag-bg:#261a3d;
+  --shadow:0 0 0 1px var(--line);
+}}
+:root[data-theme="dark"]{
+  --bg:#0b0d12; --panel:#151922; --ink:#e8ebf2; --ink2:#c3c9d6; --muted:#8a93a6; --line:#242a36; --soft:#1b202b;
+  --accent:#8b8cff; --accent2:#b28dff; --accent-soft:#1d2140; --good:#4ade80; --good-bg:#0f2a1c;
+  --high:#f87171; --high-bg:#2c1414; --reg:#fbbf24; --reg-bg:#2a2110; --flag:#c4a1ff; --flag-bg:#261a3d; --shadow:0 0 0 1px var(--line);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit}
+svg.i{width:15px;height:15px;flex:none;vertical-align:-2px}
+
+.hero{background:radial-gradient(1200px 300px at 10% -10%,color-mix(in srgb,var(--high) 14%,transparent),transparent),
+  radial-gradient(900px 260px at 90% -20%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{padding-top:18px;padding-bottom:22px}
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin-bottom:18px}
+.tabs a{border-radius:8px;padding:6px 14px;color:var(--muted);font-size:13px;font-weight:500}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.tabs a.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--high),var(--accent2));display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:20px;height:20px}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:2px 0 0;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 11px;font-size:12.5px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.dot.stale{background:#d97706}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:12px}
+.stat.hot b{color:var(--high)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+h2{font-size:16px;margin:26px 2px 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 small{color:var(--muted);font-weight:500;font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 11px;outline:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+.list{display:grid;gap:10px}
+.card{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.high{border-color:color-mix(in srgb,var(--high) 45%,var(--line))}
+.card.high::before,.card.regular::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--high)}
+.card.regular::before{background:var(--reg)}
+.card.done{opacity:.55}
+.av{--h:220;width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;background:hsl(var(--h) 70% 94%);color:hsl(var(--h) 55% 32%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .av{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 75% 80%)}}
+.main{flex:1;min-width:0}
+.co{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.prog{color:var(--ink2);font-size:13.5px;margin:1px 0 7px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.badge.flag{background:var(--flag-bg);color:var(--flag)}
+.badge.high{background:var(--high);color:#fff}
+.badge.regular{background:var(--reg-bg);color:var(--reg)}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.status{flex:none;text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pill.open{background:var(--high);color:#fff}
+.pill.open .pd{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+.pill.waiting{background:var(--soft);color:var(--muted)}
+.pill.closed{background:var(--soft);color:var(--ink2)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.exp{font-size:12px;color:var(--muted);white-space:nowrap}
+.exp b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--panel);white-space:nowrap;color:var(--ink)}
+.btn.apply{background:var(--high);color:#fff;border-color:transparent}
+.btn.apply.regular{background:var(--reg)}
+.btn.apply:hover{filter:brightness(1.07);text-decoration:none}
+.btn.on{background:var(--good-bg);color:var(--good);border-color:transparent}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.empty b{color:var(--ink)}
+footer{color:var(--muted);font-size:12px;margin:26px 0 40px;line-height:1.6}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:22px}
+  .card{flex-wrap:wrap}
+  .status{flex-direction:row;flex-wrap:wrap;width:100%;padding-left:55px;align-items:center;justify-content:flex-start;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap top">
+  <nav class="tabs"><a href="index.html">Summer 2027 roles</a><a href="watch.html" class="on">Summer 2028 PM watch</a></nav>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+    <div><h1>Summer 2028 PM Watch</h1><p class="tag">The well-known product internships, when to expect them, and an alert the moment each one opens</p></div>
+  </div>
+  <div class="live"><span class="dot" id="dot"></span><span id="updated">Loading…</span></div>
+  <div class="stats" id="stats"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--high)"></i>High alert: a watchlist program opened (red email)</span>
+    <span><i class="sw" style="background:var(--reg)"></i>Regular alert: any other Summer 2028 PM internship (amber email)</span>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <h2>Open for Summer 2028 <small id="openCount"></small></h2>
+  <div class="list" id="open"></div>
+
+  <h2>Watchlist <small id="watchCount"></small></h2>
+  <div class="filters">
+    <div class="seg" id="cat"></div>
+    <select id="status"><option value="">Any status</option><option value="open">Open now</option><option value="waiting">Not open yet</option></select>
+    <select id="sort"><option value="expected">Expected soonest</option><option value="tier">Flagship first</option><option value="name">A to Z</option></select>
+  </div>
+  <div class="list" id="watch"><div class="empty">Loading…</div></div>
+
+  <footer>
+    <b>How it works.</b> Every scan (about every 10 minutes) checks these companies' own job boards where they have a public one
+    (marked "Company site"), plus the SimplifyJobs community list for the rest (Google, Meta, Microsoft, Apple and others have no public API, so their alerts arrive when the list adds them, usually within hours).
+    A posting counts as Summer 2028 when its title or tags say 2028, or when it has no year and appears after June 1, 2027.
+    <br><b>"Expected"</b> is the month the company's Summer 2027 version first appeared, one year later. Programs with no date had no Summer 2027 posting in the data, so watch them from July 2027.
+  </footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let F = null, cat = "";
+let applied = {};
+try { applied = JSON.parse(localStorage.getItem("applied") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("applied", JSON.stringify(applied)); } catch (e) {} };
+const ago = ts => { if (!ts) return ""; const d = Date.now()/1000 - ts;
+  return d < 3600 ? Math.max(1, Math.round(d/60)) + "m ago" : d < 86400 ? Math.round(d/3600) + "h ago" : Math.round(d/86400) + "d ago"; };
+const day = ts => new Date(ts * 1000).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"});
+const hue = n => { let h = 0; for (const ch of n || "") h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const initials = n => { const w = (n || "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/); return ((w[0]||"?")[0] + (w[1] ? w[1][0] : (w[0]||"")[1] || "")).toUpperCase(); };
+const expTs = w => w.expected ? Date.parse("1 " + w.expected) : Infinity;
+const ARROW = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+async function load(){
+  try {
+    const r = await fetch("forecast.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    F = await r.json();
+  } catch (e) {
+    $("#updated").textContent = "The watch list appears after the next cloud scan.";
+    $("#watch").innerHTML = '<div class="empty">No data yet. It is created by the next cloud scan (about 10 minutes).</div>';
+    $("#open").innerHTML = ""; return;
+  }
+  const age = Date.now()/1000 - F.updated;
+  $("#dot").className = "dot" + (age > 3600 ? " stale" : "");
+  $("#updated").textContent = `Checked ${ago(F.updated)} · watching ${F.watch.length} programs`;
+  const open = F.postings.filter(p => p.active);
+  const wOpen = F.watch.filter(w => w.status === "open");
+  const next = F.watch.filter(w => w.status === "waiting" && w.expected).sort((a, b) => expTs(a) - expTs(b))[0];
+  $("#stats").innerHTML = [
+    [`${wOpen.length}<small style="font-size:14px;color:var(--muted)">/${F.watch.length}</small>`, "watchlist programs open", wOpen.length ? "hot" : ""],
+    [F.watch.filter(w => w.tier === "flagship" && w.status === "open").length, "flagship programs open", ""],
+    [open.filter(p => p.level === "regular").length, "other 2028 PM roles open", ""],
+    [next ? esc(next.expected) : "—", next ? "next expected: " + esc(next.name) : "next expected", ""],
+  ].map(([n, l, c]) => `<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
+  const cats = ["", ...new Set(F.watch.map(w => w.category))];
+  $("#cat").innerHTML = cats.map(c => `<button data-v="${esc(c)}" class="${c === cat ? "on" : ""}">${esc(c || "All")}</button>`).join("");
+  render();
+}
+
+function render(){
+  if (!F) return;
+  // Open Summer 2028 postings: high alerts first
+  const open = F.postings.filter(p => p.active)
+    .sort((a, b) => (a.level !== b.level ? (a.level === "high" ? -1 : 1) : 0) || b.first_seen - a.first_seen);
+  $("#openCount").textContent = open.length ? `${open.length} posting${open.length === 1 ? "" : "s"}` : "";
+  $("#open").innerHTML = open.map(p => {
+    const done = !!applied[p.id];
+    return `<div class="card ${p.level} ${done ? "done" : ""}">
+      <div class="av" style="--h:${hue(p.company)}">${esc(initials(p.company))}</div>
+      <div class="main">
+        <div class="co">${esc(p.company)}
+          ${p.level === "high" ? '<span class="badge high">HIGH ALERT</span>' : '<span class="badge regular">Summer 2028 PM</span>'}
+          ${p.tier === "flagship" ? '<span class="badge flag">Flagship</span>' : ""}</div>
+        <div class="prog"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></div>
+        <div class="meta"><span>${esc((p.locations || []).slice(0, 2).join(" · "))}${(p.locations || []).length > 2 ? ` +${p.locations.length - 2}` : ""}</span>
+          <span class="badge">found ${ago(p.first_seen)}</span></div></div>
+      <div class="status">
+        <a class="btn apply ${p.level}" href="${esc(p.url)}" target="_blank" rel="noopener">Apply ${ARROW}</a>
+        <button class="btn ${done ? "on" : ""}" data-id="${esc(p.id)}">${done ? "Applied ✓" : "Mark applied"}</button></div></div>`;
+  }).join("") || `<div class="empty"><b>Nothing for Summer 2028 yet.</b><br>You'll get a red high-alert email the moment a watchlist program opens, and an amber one for any other PM internship.</div>`;
+
+  // Watchlist
+  const st = $("#status").value, sort = $("#sort").value;
+  const rank = {open: 0, waiting: 1, closed: 2};
+  const rows = F.watch.filter(w => (!cat || w.category === cat) && (!st || w.status === st))
+    .sort((a, b) => rank[a.status] - rank[b.status] ||
+      (sort === "name" ? a.name.localeCompare(b.name)
+       : sort === "tier" ? (a.tier === b.tier ? expTs(a) - expTs(b) : a.tier === "flagship" ? -1 : 1)
+       : expTs(a) - expTs(b) || a.name.localeCompare(b.name)));
+  $("#watchCount").textContent = `${rows.length} program${rows.length === 1 ? "" : "s"}`;
+  const byId = Object.fromEntries(F.postings.map(p => [p.id, p]));
+  $("#watch").innerHTML = rows.map(w => {
+    const lc = w.last_cycle, first = w.postings.map(id => byId[id]).find(p => p && p.active) || byId[w.postings[0]];
+    const pill = w.status === "open" ? '<span class="pill open"><span class="pd"></span>OPEN · alert sent</span>'
+      : w.status === "closed" ? '<span class="pill closed">Opened, now closed</span>' : '<span class="pill waiting">Not open yet</span>';
+    return `<div class="card ${w.status === "open" ? "high" : ""}">
+      <div class="av" style="--h:${hue(w.name)}">${esc(initials(w.name))}</div>
+      <div class="main">
+        <div class="co">${esc(w.name)} ${w.tier === "flagship" ? '<span class="badge flag">Flagship</span>' : ""}</div>
+        <div class="prog">${first ? `<a href="${esc(first.url)}" target="_blank" rel="noopener">${esc(first.title)}</a>` : esc(w.program)}</div>
+        <div class="meta"><span class="badge">${esc(w.category)}</span>
+          <span class="badge ${w.scanned_directly ? "good" : ""}">${w.scanned_directly ? "Company site scanned" : "Via community list"}</span>
+          ${w.opened ? `<span>Opened ${day(w.opened)}</span>`
+            : lc ? `<span>Summer 2027 version opened ${day(lc.date)} · <a href="${esc(lc.url)}" target="_blank" rel="noopener">${lc.open_now ? "still open" : "posting"}</a></span>`
+            : "<span>No Summer 2027 posting seen</span>"}</div></div>
+      <div class="status">${pill}
+        ${w.status === "open" && first ? `<a class="btn apply" href="${esc(first.url)}" target="_blank" rel="noopener">Apply ${ARROW}</a>`
+          : `<span class="exp">${w.expected ? `Expected <b>~${esc(w.expected)}</b>` : "Watch from <b>Jul 2027</b>"}</span>`}</div></div>`;
+  }).join("") || '<div class="empty">No programs match.</div>';
+}
+
+$("#open").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const id = b.dataset.id; if (applied[id]) delete applied[id]; else applied[id] = Date.now(); save(); render();
+});
+$("#cat").addEventListener("click", e => { if (e.target.dataset.v === undefined) return; cat = e.target.dataset.v;
+  $("#cat").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === cat)); render(); });
+["#status", "#sort"].forEach(s => $(s).addEventListener("input", render));
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
