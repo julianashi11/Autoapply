@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       test_alert:
-        description: "Only send sample Summer 2028 PM alerts (one high, one regular)"
+        description: "Only send sample alerts (Summer 2028 PM high + regular, and an early-program alert)"
         type: boolean
         default: false
 

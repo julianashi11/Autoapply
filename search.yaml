@@ -22,3 +22,8 @@ extra_boards: []
 # 2 minutes instead of scanning on its own (it scans locally only if this is unreachable
 # or out of date).
 site_url: "https://julianashi11.github.io/Autoapply"
+
+# Early career programs tab (programs.yaml): your graduation year, for eligibility and red alerts.
+programs:
+  class_year: 2029
+  remind_days: 5     # email when an open program you qualify for closes within this many days

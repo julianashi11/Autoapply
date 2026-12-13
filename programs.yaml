@@ -1,0 +1,937 @@
+# Early career programs tracked on the "Early career programs" tab (programs.html).
+#
+# Each scan checks, for every program:
+#   boards   company job boards to search for a posting whose title matches `title` (a regex)
+#            greenhouse:<slug>  greenhouse_eu:<slug>  lever:<slug>  ashby:<slug>  workday:<host>/<site>
+#            (`search` is the text typed into a Workday search; defaults to the last word of the name)
+#   company  a regex for the company name in the SimplifyJobs lists, used with `title`
+#   url      the program page, read for "applications open / closed" wording (page_check: false to skip)
+#
+# status / deadline / note / verified are the last manual check. The scan overrides status when it
+# finds a live posting, or when the page clearly says open or closed.
+#   status: open | not_yet (next cycle hasn't opened) | closed (this cycle's window ended) | unknown
+#   class_years: graduation years eligible this season ([] = not stated; shown under every year)
+
+programs:
+
+# ---------------- SWE early-ID & underclassman internships ----------------
+- name: Microsoft Explore
+  org: Microsoft
+  bucket: SWE early-ID
+  url: https://careers.microsoft.com/v2/global/en/exploremicrosoft
+  eligibility: First- and second-year students in a 4-year bachelor's; rotational PM + SWE (Redmond or Atlanta)
+  class_years: [2029, 2030]
+  status: closed
+  typical_open: Sep–Oct (2nd-year); Nov–Feb monthly windows (1st-year)
+  note: Second-year posting opened Oct 1 and closed ~Oct 11. First-year windows ran Nov 2026 and may reappear in early Jan 2027.
+  verified: 2026-12-12
+  company: ^microsoft
+  title: explore
+
+- name: NVIDIA Ignite
+  org: NVIDIA
+  bucket: SWE early-ID
+  url: https://jobs.nvidia.com/careers/job?pid=893397948510
+  page_check: false
+  eligibility: First-time interns; first- or second-year undergrads in EE/CE/CS/math
+  class_years: [2029, 2030]
+  status: closed
+  deadline: 2026-10-18
+  typical_open: Early Oct (2-week window)
+  note: 2027 Ignite SWE/HW window was Oct 5–18, 2026.
+  verified: 2026-12-12
+  boards: [workday:nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite]
+  search: Ignite
+  company: ^nvidia
+  title: ignite
+
+- name: LinkedIn First Play
+  org: LinkedIn
+  bucket: SWE early-ID
+  url: https://careers.linkedin.com/pathways-programs/internships/Technical/first-play
+  eligibility: Completed 1st or 2nd year of a CS bachelor's; graduating Dec 2028 or later
+  class_years: [2029, 2030]
+  status: closed
+  typical_open: Late Oct–Nov
+  note: Summer 2027 posting went up Oct 28 and stopped accepting ~Nov 25, 2026.
+  verified: 2026-12-12
+  company: ^linkedin
+  title: first play
+
+- name: Duolingo Thrive
+  org: Duolingo
+  bucket: SWE early-ID
+  url: https://careers.duolingo.com/jobs/8974248002?gh_jid=8974248002
+  page_check: false
+  eligibility: Second-year undergrads graduating Fall 2028–Summer 2029; Pittsburgh, in person
+  class_years: [2029]
+  status: open
+  deadline: 2027-01-06
+  typical_open: Mid-Sep (SWE); Nov (design/art tracks)
+  note: SWE track closed Sep 30. Creative Technology, Motion Designer and Technical Animator Thrive tracks are open (portfolio required).
+  verified: 2026-12-12
+  boards: [greenhouse:duolingo, greenhouse:duolingounirecruitment]
+  company: ^duolingo
+  title: thrive
+
+- name: Uber Career Prep
+  org: Uber
+  bucket: SWE early-ID
+  url: https://jobs.uber.com/en/teams/emerging-talent/careerprep/
+  eligibility: Undergrad engineering students; past cycles targeted ~2 years from graduation
+  status: unknown
+  typical_open: Nov–Jan
+  note: Page has only an interest form; no 2027 cohort dates published.
+  verified: 2026-12-12
+  company: ^uber
+  title: career prep
+
+- name: Roblox Jumpstart
+  org: Roblox
+  bucket: SWE early-ID
+  url: https://create.roblox.com/build
+  page_check: false
+  eligibility: 18+ game creators (a creator-support program, not an internship)
+  status: open
+  typical_open: Rolling
+  note: Rolling since Mar 2026. Not an internship; check it's what you want.
+  verified: 2026-12-12
+
+- name: Pinterest Engage
+  org: Pinterest
+  bucket: SWE early-ID
+  url: https://www.pinterestcareers.com/early-career/university-recruiting/
+  eligibility: Historically first- and second-year students in technical majors
+  status: unknown
+  typical_open: Oct–Nov
+  note: No Engage posting this cycle so far; last known cycle was Nov 2024.
+  verified: 2026-12-12
+  boards: [greenhouse:pinterest]
+  company: ^pinterest
+  title: engage
+
+- name: Dropbox Sophomore Intern Program
+  org: Dropbox
+  bucket: SWE early-ID
+  url: https://www.dropbox.jobs/en/jobs/8106224/software-engineering-intern-summer-2027/
+  page_check: false
+  eligibility: No sophomore track for Summer 2027 (SWE intern posting required 2027–28 grads)
+  status: closed
+  typical_open: Aug–Sep
+  note: No sophomore-specific program this cycle; watching for one to return.
+  verified: 2026-12-12
+  boards: [greenhouse:dropbox]
+  company: ^dropbox
+  title: sophomore|first[- ]year|early (career|id)
+
+- name: Visa Sophomore Internship Program
+  org: Visa
+  bucket: SWE early-ID
+  url: https://visa.wd5.myworkdayjobs.com/Visa_Early_Careers
+  page_check: false
+  eligibility: Sophomores; no visa sponsorship
+  class_years: [2029]
+  status: closed
+  typical_open: Mid-Sep, sometimes a late-Oct second wave
+  note: Postings ran Sep 17–25 and Oct 27–~Nov 5, 2026.
+  verified: 2026-12-12
+  boards: [workday:visa.wd5.myworkdayjobs.com/Visa_Early_Careers]
+  search: Sophomore
+  company: ^visa
+  title: sophomore
+
+- name: Amazon Junior Developer Program
+  org: Amazon
+  bucket: SWE early-ID
+  url: https://www.amazon.jobs/jobs/2602091
+  page_check: false
+  eligibility: Year-round, in-person Jr. SDE; graduation window varies by posting
+  status: unknown
+  typical_open: Rolling by location
+  note: No Jr. SDE postings live right now.
+  verified: 2026-12-12
+  company: ^amazon
+  title: jr\.? (software|developer)|junior developer
+
+- name: Palantir Path
+  org: Palantir
+  bucket: SWE early-ID
+  url: https://jobs.lever.co/palantir
+  page_check: false
+  eligibility: Little or no experience; historically sophomores and juniors
+  status: unknown
+  typical_open: Aug–Oct
+  note: No Path posting; the program may be discontinued or renamed.
+  verified: 2026-12-12
+  boards: [lever:palantir]
+  company: ^palantir
+  title: \bpath\b|accelerate
+
+- name: Google Summer of Code
+  org: Google
+  bucket: SWE early-ID
+  url: https://developers.google.com/open-source/gsoc/timeline
+  eligibility: 18+, students or open-source beginners; no class-year limit
+  class_years: [2027, 2028, 2029, 2030]
+  status: not_yet
+  deadline: 2027-03-30
+  typical_open: Mid-March
+  note: Contributor applications open Mar 15, 2027 and close Mar 30, 2027.
+  verified: 2026-12-12
+
+- name: Google Code2Career (Basta)
+  org: Google
+  bucket: SWE early-ID
+  url: https://www.projectbasta.com/code2career
+  eligibility: CS majors at US universities graduating Spring 2027–Spring 2029
+  class_years: [2027, 2028, 2029]
+  status: not_yet
+  typical_open: January (spring cohort); August (fall cohort)
+  note: Spring 2027 cohort applications open "as early as January 2027".
+  verified: 2026-12-12
+
+- name: Caterpillar First Year Internship
+  org: Caterpillar
+  bucket: SWE early-ID
+  url: https://careers.caterpillar.com/en/students-graduates/interns-and-graduates/
+  eligibility: First-year students in ABET engineering, 3.0 GPA
+  class_years: [2030]
+  status: unknown
+  typical_open: Aug–Dec (rolling)
+  note: No 2027 "First Year Student Intern" posting found yet.
+  verified: 2026-12-12
+  company: ^caterpillar
+  title: first[- ]year
+
+- name: State Farm Enterprise Technology Internship
+  org: State Farm
+  bucket: SWE early-ID
+  url: https://jobs.statefarm.com/main/jobs/45592?lang=en-us
+  page_check: false
+  eligibility: Freshmen through seniors with a semester left after the summer; no sponsorship
+  class_years: [2028, 2029, 2030]
+  status: closed
+  typical_open: Late Aug–Sep
+  note: Summer 2027 postings went up Aug–Sep 2026 and have expired (moderate confidence).
+  verified: 2026-12-12
+  company: ^state farm
+  title: enterprise technology
+
+- name: Netflix + Formation
+  org: Netflix
+  bucket: SWE early-ID
+  url: https://formation.dev/partners/netflix
+  eligibility: Last cohort was for juniors (graduating Dec 2026–2027)
+  status: unknown
+  typical_open: Feb–Mar
+  note: Page still says "closed for 2025"; no newer cohort announced.
+  verified: 2026-12-12
+
+# ---------------- Early-ID summits ----------------
+- name: Walmart Sophomore Summit
+  org: Walmart
+  bucket: Early-ID summits
+  url: https://careers.walmart.com/
+  page_check: false
+  eligibility: Penultimate-year students; US citizen or permanent resident; 3 days in Bentonville
+  class_years: [2029]
+  status: not_yet
+  typical_open: Late Dec–Jan
+  note: Last cycle was promoted in early January with a Jan 30 deadline.
+  verified: 2026-12-12
+  company: ^walmart
+  title: sophomore summit
+
+- name: MongoDB Next in Tech Summit
+  org: MongoDB
+  bucket: Early-ID summits
+  url: https://www.mongodb.com/company/careers/early-talent
+  eligibility: Second-year CS students; US or Canada work authorization
+  class_years: [2029, 2030]
+  status: not_yet
+  typical_open: March (2-week window)
+  note: 2026 posting ran Mar 22–Apr 6. Feeds a large share of MongoDB's intern class.
+  verified: 2026-12-12
+  boards: [greenhouse:mongodb]
+  company: ^mongodb
+  title: next in tech|summit
+
+- name: Salesforce Futureforce Tech Launchpad
+  org: Salesforce
+  bucket: Early-ID summits
+  url: https://info.codepath.org/futureforce-tech-launchpad
+  eligibility: US CS/CE students finishing sophomore year; paid 10 weeks in SF (with CodePath)
+  class_years: [2029]
+  status: not_yet
+  typical_open: January (deadline ~late Feb)
+  note: Page still shows the 2026 cohort with a waitlist button.
+  verified: 2026-12-12
+  boards: [workday:salesforce.wd12.myworkdayjobs.com/External_Career_Site]
+  search: Launchpad
+  company: ^salesforce
+  title: launchpad
+
+- name: Citi Early ID
+  org: Citi
+  bucket: Early-ID summits
+  url: https://jobs.citi.com
+  page_check: false
+  eligibility: Current sophomores, GPA 3.3+ preferred; Banking or Markets tracks
+  class_years: [2029]
+  status: not_yet
+  typical_open: Sep–Oct (fall cohort); February (spring cohort)
+  note: Fall cohort closed ~Oct 23. Spring 2027 cohort expected ~Feb.
+  verified: 2026-12-12
+  boards: [workday:citi.wd5.myworkdayjobs.com/2]
+  search: Early ID
+  company: ^citi
+  title: early id
+
+- name: Capital One Tech Summit
+  org: Capital One
+  bucket: Early-ID summits
+  url: https://www.capitalonecareers.com/get-ahead-with-early-career-programs-for-students
+  eligibility: Sophomores in CS/STEM with beginner coding experience; often invite-only
+  class_years: [2029]
+  status: unknown
+  typical_open: Sessions in Jan, May and Aug; invites through campus recruiters
+  note: Ask your campus recruiter about the January session.
+  verified: 2026-12-12
+  boards: [workday:capitalone.wd12.myworkdayjobs.com/Capital_One]
+  search: Summit
+  company: ^capital one
+  title: summit
+
+- name: Datadog DataPUPS
+  org: Datadog
+  bucket: Early-ID summits
+  url: https://employerbrand.datadoghq.com/datapups2025
+  page_check: false
+  eligibility: Rising sophomores (Early ID summit) and penultimate-year students; NYC HQ
+  class_years: [2029]
+  status: not_yet
+  typical_open: April–May, for a June event
+  note: The 2026 summit (class of 2029) closed May 4, 2026. The 2027 main summit should fit 2029 grads.
+  verified: 2026-12-12
+  boards: [greenhouse:datadog]
+  company: ^datadog
+  title: datapups
+
+- name: Wells Fargo Sophomore Experience
+  org: Wells Fargo
+  bucket: Early-ID summits
+  url: https://www.wellsfargojobs.com/en/early-careers/
+  eligibility: Current sophomores (formerly the Sophomore Discovery Fellowship)
+  class_years: [2029]
+  status: unknown
+  typical_open: Sep–Oct
+  note: Reportedly renamed and now virtual; only an interest form found.
+  verified: 2026-12-12
+  company: ^wells fargo
+  title: sophomore
+
+- name: Bloomberg Engineering Accelerator
+  org: Bloomberg
+  bucket: Early-ID summits
+  url: https://www.bloomberg.com/company/early-careers/student-programs/
+  eligibility: Historically Black and Latinx CS students; fast-track to SWE intern interviews
+  status: unknown
+  typical_open: Fall (historically)
+  note: No current posting found.
+  verified: 2026-12-12
+  company: ^bloomberg
+  title: accelerator
+
+- name: Goldman Sachs Emerging Leaders Series
+  org: Goldman Sachs
+  bucket: Early-ID summits
+  url: https://www.goldmansachs.com/careers/students/programs-and-internships/americas/emerging-leaders-series
+  eligibility: Second-year students graduating Dec 2028–Jun 2029
+  class_years: [2029]
+  status: closed
+  deadline: 2026-10-04
+  typical_open: Summer to early fall
+  note: Official page says applications are closed (deadline was Oct 4, 2026).
+  verified: 2026-12-12
+
+- name: Goldman Sachs Virtual Insight Series
+  org: Goldman Sachs
+  bucket: Early-ID summits
+  url: https://www.goldmansachs.com/careers/students/programs-and-internships/americas/undergrad-virtual-insight-series
+  page_check: false
+  eligibility: Undergraduates; 4-week virtual program
+  status: unknown
+  typical_open: March
+  note: Official page now redirects to a 404; may be discontinued. Last cycle opened Mar 16, 2026.
+  verified: 2026-12-12
+
+- name: Nordstrom Nspire
+  org: Nordstrom
+  bucket: Early-ID summits
+  url: https://careers.nordstrom.com/
+  page_check: false
+  eligibility: Not confirmed (likely underclassmen); seminars and a case study, then an internship interview
+  status: unknown
+  typical_open: Fall (likely)
+  note: No official page found.
+  verified: 2026-12-12
+  company: ^nordstrom
+  title: nspire
+
+- name: Discover ServiceNow
+  org: ServiceNow
+  bucket: Early-ID summits
+  url: https://careers.servicenow.com/early-careers/
+  eligibility: First- and second-year students; 12 weeks in person
+  class_years: [2029, 2030]
+  status: unknown
+  typical_open: Jul–Aug (unverified)
+  note: Active (City Year cohort announced Dec 8, 2026); no application dates found.
+  verified: 2026-12-12
+  company: ^servicenow
+  title: discover
+
+- name: Deloitte Discovery
+  org: Deloitte
+  bucket: Early-ID summits
+  url: https://apply.deloitte.com/
+  page_check: false
+  eligibility: First- or second-year undergrads at a 4-year school
+  class_years: [2029, 2030]
+  status: unknown
+  typical_open: Aug–Sep; Tax and Audit tracks expected Feb 2027
+  note: Summer 2027 Audit Discovery posting has been taken down; Tax/Audit tracks expected Feb 2027.
+  verified: 2026-12-12
+  company: ^deloitte
+  title: discovery
+
+- name: Expedition EY / EY Future Bridge
+  org: EY
+  bucket: Early-ID summits
+  url: https://www.ey.com/en_us/careers/students
+  eligibility: Expedition EY is for first and second years, any major. Future Bridge is for rising juniors.
+  class_years: [2029, 2030]
+  status: not_yet
+  typical_open: Jan–Feb
+  note: Expedition EY expected ~Feb 2027. EY Launch no longer appears on EY's US programs page.
+  verified: 2026-12-12
+  company: ^(ey|ernst)
+  title: expedition|future bridge|launch
+
+- name: Liberty Mutual Spark Summit / TechStart
+  org: Liberty Mutual
+  bucket: Early-ID summits
+  url: https://searchjobs.libertymutualgroup.com/careers?domain=libertymutual.com&microsite=liberty-technology
+  page_check: false
+  eligibility: "Spark: freshmen and sophomores in CS. TechStart internship: sophomores and juniors. US work authorization."
+  class_years: [2029]
+  status: not_yet
+  typical_open: Spark ~April; TechStart internship Sep–Dec
+  note: The 2026 Spark Summit posted ~Apr 3 for an Aug event. The TechStart Summer 2027 internship takes sophomores; check it by hand.
+  verified: 2026-12-12
+  company: ^liberty mutual
+  title: spark|techstart
+
+- name: Activision Blizzard King SPARX
+  org: Activision Blizzard King
+  bucket: Early-ID summits
+  url: https://careers.activisionblizzard.com/early-careers
+  eligibility: Second-year undergraduates
+  class_years: [2029]
+  status: unknown
+  typical_open: Sep–Nov (rolling)
+  note: No 2027 SPARX posting found yet; Summer 2027 internships were said to be "opening soon".
+  verified: 2026-12-12
+  company: ^(activision|blizzard|king)
+  title: sparx
+
+- name: Accenture Innovation Challenge
+  org: Accenture
+  bucket: Early-ID summits
+  url: https://www.accenture.com/us-en/careers
+  page_check: false
+  eligibility: Second years in a 4-year program, US residents 18+; winners get summer analyst offers
+  status: unknown
+  typical_open: Oct–Nov (deadline ~mid-December)
+  note: Last cycle's deadline was Dec 13. If it's running, it may close this week; check by hand.
+  verified: 2026-12-12
+  boards: [workday:accenture.wd103.myworkdayjobs.com/AccentureCareers]
+  search: Innovation Challenge
+  company: ^accenture
+  title: innovation challenge
+
+# ---------------- Hackathons & competitions ----------------
+- name: JPMC Code for Good
+  org: JPMorganChase
+  bucket: Hackathons
+  url: https://www.jpmorganchase.com/careers/explore-opportunities/programs/tfsg-hackathons
+  eligibility: This cycle was for Dec 2027–Jun 2028 grads. Class of 2029 should target the Aug 2027 posting.
+  class_years: [2028]
+  status: closed
+  deadline: 2026-11-06
+  typical_open: Early August (deadlines Sep–Oct)
+  note: Fast-track to a SWE intern offer based on performance.
+  verified: 2026-12-12
+  company: ^(jp ?morgan|jpmorganchase)
+  title: code for good
+
+# ---------------- Quant / trading ----------------
+- name: Citadel Launch
+  org: Citadel
+  bucket: Quant / trading
+  url: https://www.citadel.com/careers/programs-and-events/
+  eligibility: Sophomores (historically)
+  class_years: [2029]
+  status: unknown
+  typical_open: Aug–Oct (historically)
+  note: No 2027 Launch posting found. Alternatives for 2029 grads are the Citadel SWE Forum (deadline Mar 5, 2027), Discover Citadel and Citadel Securities Spark (~Feb 9).
+  verified: 2026-12-12
+  company: ^citadel
+  title: launch
+
+- name: Citadel Software Engineering Forum
+  org: Citadel
+  bucket: Quant / trading
+  url: https://www.citadel.com/careers/programs-and-events/the-software-engineering-forum/
+  eligibility: Graduating Dec 2028–Jun 2029; NYC, mid-April 2027
+  class_years: [2029]
+  status: open
+  deadline: 2027-03-05
+  typical_open: Winter
+  verified: 2026-12-12
+
+- name: Explore HRT
+  org: Hudson River Trading
+  bucket: Quant / trading
+  url: https://www.hudsonrivertrading.com/hrt-job/explore-hrt/
+  page_check: false
+  eligibility: First- and second-year students in Math, CS, Stats or Physics with C++ or Python
+  class_years: [2029, 2030]
+  status: open
+  typical_open: December
+  note: Posted Dec 11, 2026. NYC session Apr 12–14, 2027. No deadline listed, so apply early.
+  verified: 2026-12-12
+  boards: [greenhouse:wehrtyou]
+  title: explore hrt
+
+- name: Inside HRT
+  org: Hudson River Trading
+  bucket: Quant / trading
+  url: https://www.hudsonrivertrading.com/student-opportunities/
+  eligibility: First- and second-year STEM students; 3 days in NYC in the spring
+  class_years: [2029, 2030]
+  status: not_yet
+  typical_open: Winter–Spring
+  verified: 2026-12-12
+  boards: [greenhouse:wehrtyou]
+  title: inside hrt
+
+- name: HRT Sophomore Internship
+  org: Hudson River Trading
+  bucket: Quant / trading
+  url: https://www.hudsonrivertrading.com/student-opportunities/
+  page_check: false
+  eligibility: Second-year students (historically)
+  class_years: [2029]
+  status: unknown
+  typical_open: Summer–Fall (if offered)
+  note: No sophomore internship this cycle so far.
+  verified: 2026-12-12
+  boards: [greenhouse:wehrtyou]
+  title: sophomore
+
+- name: Jane Street INSIGHT
+  org: Jane Street
+  bucket: Quant / trading
+  url: https://www.janestreet.com/join-jane-street/programs-and-events/insight/
+  eligibility: Women, transgender and gender-expansive students
+  class_years: [2028, 2029, 2030]
+  status: closed
+  typical_open: Aug–Sep
+  note: The US session (Jan 4–9, 2027) closed Oct 25, 2026. London is EMEA students only.
+  verified: 2026-12-12
+  boards: [greenhouse:janestreet]
+  title: insight
+
+- name: Jane Street FOCUS
+  org: Jane Street
+  bucket: Quant / trading
+  url: https://www.janestreet.com/join-jane-street/programs-and-events/focus/
+  eligibility: First-year students who faced barriers to advanced STEM opportunities
+  class_years: [2030]
+  status: not_yet
+  verified: 2026-12-12
+  boards: [greenhouse:janestreet]
+  title: focus
+
+- name: Jane Street Immersion Program (JSIP)
+  org: Jane Street
+  bucket: Quant / trading
+  url: https://www.janestreet.com/join-jane-street/programs-and-events/
+  page_check: false
+  eligibility: Between first and second year, with barriers to access in CS
+  class_years: [2030]
+  status: unknown
+  typical_open: Dec–Jan (historically)
+  note: Not listed on Jane Street's programs page this year; may be discontinued.
+  verified: 2026-12-12
+  boards: [greenhouse:janestreet]
+  title: immersion|jsip
+
+- name: Five Rings LINK
+  org: Five Rings
+  bucket: Quant / trading
+  url: https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
+  page_check: false
+  eligibility: Current sophomores; NYC Aug 9–13, 2027; $2,000 stipend plus travel
+  class_years: [2029]
+  status: open
+  typical_open: August
+  note: LINK 2027 Software Development Intensive. No deadline listed.
+  verified: 2026-12-12
+  boards: [greenhouse:fiveringsllc]
+  title: \blink\b
+
+- name: Optiver FutureFocus
+  org: Optiver
+  bucket: Quant / trading
+  url: https://www.optiver.com/join-us/jobs/8843445002/?gh_jid=8843445002
+  page_check: false
+  eligibility: "Quants: STEM, graduating Dec 2028–Jun 2030. Tech: CS, graduating Dec 2028–Jun 2029. Chicago."
+  class_years: [2029, 2030]
+  status: open
+  typical_open: November
+  note: FutureFocus Quants 2027 and Tech 2027 (Chicago) posted Nov 20. Sessions in Mar–Apr 2027. No US deadline listed.
+  verified: 2026-12-12
+  boards: [greenhouse:optiverus]
+  title: futurefocus
+
+- name: SIG Discovery Day
+  org: SIG
+  bucket: Quant / trading
+  url: https://careers.sig.com/us-discovery-programs/jobs
+  page_check: false
+  eligibility: Varies by event; sophomore tracks historically
+  class_years: [2029]
+  status: unknown
+  typical_open: Fall (varies)
+  note: Some 2027 "Discovery Program" postings exist, but none confirmed for sophomore SWE or trading.
+  verified: 2026-12-12
+  company: ^(sig|susquehanna)
+  title: discovery
+
+- name: IMC Launchpad
+  org: IMC
+  bucket: Quant / trading
+  url: https://job-boards.eu.greenhouse.io/imc/jobs/5040483101
+  page_check: false
+  eligibility: Second-year students graduating Sep 2028–Jul 2029; US work eligibility
+  class_years: [2029]
+  status: open
+  typical_open: December
+  note: 2027 Launchpad Quant Trading and SWE programs posted Dec 1. Two days in Chicago in the spring; fast-track to a Summer 2028 internship.
+  verified: 2026-12-12
+  boards: [greenhouse_eu:imc]
+  title: launchpad
+
+- name: Two Sigma New Seekers Summit
+  org: Two Sigma
+  bucket: Quant / trading
+  url: https://www.twosigma.com/new-seekers-summit/
+  eligibility: First- and second-year undergrads interested in QR or data science; one day, virtual
+  class_years: [2029, 2030]
+  status: not_yet
+  typical_open: Winter–Spring (2026 closed Apr 1)
+  verified: 2026-12-12
+
+- name: Two Sigma First Year Internship
+  org: Two Sigma
+  bucket: Quant / trading
+  url: https://www.twosigma.com/careers/internships
+  eligibility: First-year undergrads (SWE)
+  class_years: [2030]
+  status: not_yet
+  typical_open: Late January
+  verified: 2026-12-12
+  company: ^two sigma
+  title: first[- ]year
+
+- name: D. E. Shaw Momentum Fellowship
+  org: D. E. Shaw
+  bucket: Quant / trading
+  url: https://campus.deshaw.com/
+  eligibility: Second-year undergrads who identify as LGBTQIA+
+  class_years: [2029]
+  status: unknown
+  typical_open: Fall (for January programs)
+  note: Not listed on D. E. Shaw's campus site this cycle.
+  verified: 2026-12-12
+  company: ^d\.? ?e\.? shaw
+  title: momentum
+
+- name: D. E. Shaw Nexus Fellowship
+  org: D. E. Shaw
+  bucket: Quant / trading
+  url: https://campus.deshaw.com/
+  page_check: false
+  eligibility: Second-year undergrads (criteria unconfirmed)
+  class_years: [2029]
+  status: unknown
+  note: Not listed on D. E. Shaw's campus site this cycle.
+  verified: 2026-12-12
+  company: ^d\.? ?e\.? shaw
+  title: nexus
+
+# ---------------- Diversity programs & fellowships ----------------
+- name: Figma FIGNITE
+  org: Figma
+  bucket: Diversity & fellowships
+  url: https://www.colorstack.org/
+  page_check: false
+  colorstack: true
+  eligibility: ColorStack or Rewriting the Code members, or HBCU/HSI students; fast-track to interview
+  status: unknown
+  typical_open: Spring–summer (before fall recruiting)
+  note: Distributed through ColorStack; watch member channels.
+  verified: 2026-12-12
+  boards: [greenhouse:figma]
+  title: fignite
+
+- name: Code2040 Fellows Program
+  org: Code2040
+  bucket: Diversity & fellowships
+  url: https://www.code2040.org/programs
+  eligibility: Black and/or Latinx students at US colleges, returning to school after the internship
+  status: unknown
+  typical_open: April–May recently (older cycles opened in August)
+  note: Official page still shows the 2025 cycle. An unverified listing says the deadline is Feb 1, 2027.
+  verified: 2026-12-12
+
+- name: Break Through Tech AI Program
+  org: Break Through Tech
+  bucket: Diversity & fellowships
+  url: https://breakthroughtech.org/programs/ai-program/
+  eligibility: Current US undergrads graduating 2027 or later; interest form required
+  class_years: [2027, 2028, 2029, 2030]
+  status: open
+  deadline: 2027-03-01
+  typical_open: Fall–winter
+  note: Year-long program with mentored project work. Summer/Fall 2027 cohort.
+  verified: 2026-12-12
+
+- name: Coding it Forward Fellowship
+  org: Coding it Forward
+  bucket: Diversity & fellowships
+  url: https://codingitforward.com/apply
+  eligibility: The current cohort (Winter 2027) is for recent graduates only
+  status: closed
+  typical_open: Fall (winter cohort); January (past summer cohorts)
+  note: No Summer 2027 student cycle has been announced.
+  verified: 2026-12-12
+
+- name: Outreachy
+  org: Outreachy
+  bucket: Diversity & fellowships
+  url: https://www.outreachy.org/
+  eligibility: People underrepresented in tech; 30–40 hours a week
+  class_years: [2027, 2028, 2029, 2030]
+  status: not_yet
+  typical_open: Late Jan–Feb (May cohort); August (December cohort)
+  verified: 2026-12-12
+
+- name: SEO Tech Developer
+  org: SEO
+  bucket: Diversity & fellowships
+  url: https://tech.seo-usa.org/
+  eligibility: Sophomores at US 4-year schools, some programming, US citizen, 3.0+ GPA preferred
+  class_years: [2029]
+  status: not_yet
+  deadline: 2027-03-01
+  typical_open: January
+  note: Applications open Jan 12, 2027 and close Mar 1, 2027 (the FAQ says Mar 15).
+  verified: 2026-12-12
+
+- name: MLH Fellowship
+  org: MLH
+  bucket: Diversity & fellowships
+  url: https://fellowship.mlh.com/programs/software-engineering
+  eligibility: 18+, 20+ hours a week, one programming language
+  class_years: [2027, 2028, 2029, 2030]
+  status: open
+  deadline: 2027-01-04
+  typical_open: Rolling before each batch (spring, summer, fall)
+  note: Spring 2027 batch runs Jan 25 to Apr 16.
+  verified: 2026-12-12
+
+- name: JPMorganChase Fellowship Program
+  org: JPMorganChase
+  bucket: Diversity & fellowships
+  url: https://www.jpmorganchase.com/careers/explore-opportunities/programs/jpmcfellowship
+  eligibility: Sophomores, open to all backgrounds; software engineering track available
+  class_years: [2029]
+  status: not_yet
+  typical_open: November (deadline mid-January)
+  note: Last cycle's deadline was Jan 12, 2026. The 2027 posting isn't up yet but should be any day.
+  verified: 2026-12-12
+  company: ^(jp ?morgan|jpmorganchase)
+  title: fellowship
+
+- name: HeadStart Fellowship
+  org: HeadStart
+  bucket: Diversity & fellowships
+  url: https://apply.headstartfellowship.com/
+  eligibility: Graduating from a US 4-year school between Fall 2028 and Fall 2030
+  class_years: [2028, 2029, 2030]
+  status: open
+  deadline: 2026-12-27
+  typical_open: Each semester
+  note: Spring 2027 cohort.
+  verified: 2026-12-12
+
+- name: PayPal Career Academy for Tech
+  org: PayPal
+  bucket: Diversity & fellowships
+  url: https://careers.pypl.com/university-hiring/university-overview/
+  eligibility: First-generation college sophomores on a tech degree track
+  class_years: [2029]
+  status: closed
+  typical_open: Nov 4–28
+  note: Runs Nov 4–28 each year; the 2026 window has likely passed.
+  verified: 2026-12-12
+
+- name: Pfizer Futures
+  org: Pfizer
+  bucket: Diversity & fellowships
+  url: https://www.pfizer.com/en/about/careers/pfizer-futures
+  eligibility: Full-time undergrads, 3.0+ GPA, US work authorization
+  class_years: [2028, 2029]
+  status: closed
+  typical_open: Early October
+  note: Summer 2027 applications ran Oct 5 to Nov 8, 2026.
+  verified: 2026-12-12
+
+# ---------------- AI safety / research ----------------
+- name: UChicago XLab Summer Research Fellowship (Second Look)
+  org: UChicago XLab
+  bucket: AI safety / research
+  url: https://xrisk.uchicago.edu/
+  eligibility: Undergraduates committed to AI safety or nuclear security
+  class_years: [2027, 2028, 2029, 2030]
+  status: not_yet
+  typical_open: Jan–Feb (deadline ~mid-March)
+  verified: 2026-12-12
+
+- name: CBAI AI Safety Research Fellowship (CAMBRIA)
+  org: CBAI
+  bucket: AI safety / research
+  url: https://www.cbai.ai/ais-research-fellowship
+  eligibility: Python, linear algebra and multivariable calculus; interest in AI safety
+  class_years: [2027, 2028, 2029, 2030]
+  status: not_yet
+  typical_open: Early 2027 (summer fellowship); fall (January CAMBRIA bootcamp)
+  note: The January 2027 CAMBRIA bootcamp is closed. The summer fellowship should open in early 2027.
+  verified: 2026-12-12
+
+- name: Algoverse AI Research
+  org: Algoverse
+  bucket: AI safety / research
+  url: https://algoverseairesearch.org/apply
+  cost: true
+  eligibility: High school and college students; paid program (~$4,300), financial aid available
+  class_years: [2027, 2028, 2029, 2030]
+  status: open
+  deadline: 2026-12-13
+  typical_open: Rolling cohorts (spring, summer, fall)
+  note: Spring 2027 cohort applications are due Dec 13, 11:59pm PT.
+  verified: 2026-12-12
+
+# ---------------- Aerospace / NASA ----------------
+- name: NASA L'SPACE Mission Concept Academy
+  org: NASA L'SPACE
+  bucket: Aerospace / NASA
+  url: https://www.lspace.asu.edu/mission-concept-academy
+  eligibility: 18+, US citizen or permanent resident, sophomore standing or above
+  class_years: [2027, 2028, 2029]
+  status: open
+  deadline: 2026-12-20
+  typical_open: Late Oct–Dec (spring); ~August (fall)
+  note: Spring 2027 runs Jan 19 to Apr 25. Apply at lspace-applications.asu.edu.
+  verified: 2026-12-12
+
+- name: KSC Annual Career & Networking Event
+  org: AMF Center for Space Education
+  bucket: Aerospace / NASA
+  url: https://www.amfcse.org/annual-events
+  eligibility: College and trade school students and recent graduates
+  class_years: [2027, 2028, 2029, 2030]
+  status: closed
+  typical_open: Registration a few weeks before the event
+  note: The fall 2026 event was Nov 14. No 2027 date posted yet.
+  verified: 2026-12-12
+
+# ---------------- Data ----------------
+- name: "Decoded: Data at Bloomberg"
+  org: Bloomberg
+  bucket: Data
+  url: https://bloomberg.avature.net/events/EventDetail?jobId=18770
+  eligibility: Undergrads interested in data, finance and tech; travel covered
+  status: not_yet
+  typical_open: ~May (2026 closed ~Jul 12)
+  note: The 2026 event page is closed. The 2027 opening date hasn't been announced.
+  verified: 2026-12-12
+
+# ---------------- Entrepreneurship / VC fellowships ----------------
+- name: Neo Scholars
+  org: Neo
+  bucket: Entrepreneurship
+  url: https://neo.com/scholars
+  eligibility: Undergrads strong in CS at US or Canadian schools
+  class_years: [2028, 2029, 2030]
+  status: not_yet
+  typical_open: May (assessment May–June)
+  verified: 2026-12-12
+
+- name: 8VC Fellowship
+  org: 8VC
+  bucket: Entrepreneurship
+  url: https://www.8vc.com/fellowships
+  eligibility: Undergrads; summer internship at 8VC portfolio startups
+  status: open
+  typical_open: November
+  note: 2027 Engineering and Design Fellowship applications went live Nov 11. No deadline posted.
+  verified: 2026-12-12
+
+- name: Kleiner Perkins Fellows
+  org: Kleiner Perkins
+  bucket: Entrepreneurship
+  url: https://www.kleinerperkins.com/fellows/
+  eligibility: Students (class-year limits not stated); Engineering, Design and Product tracks
+  status: open
+  deadline: 2027-01-31
+  typical_open: Sep (Design) to Nov (Engineering)
+  note: 2027 Engineering Fellow and Design Fellow postings are live with rolling review.
+  verified: 2026-12-12
+  boards: [ashby:kleinerperkinsfellows]
+  title: fellow
+
+- name: Susa Venture Fellows
+  org: Susa Ventures
+  bucket: Entrepreneurship
+  url: https://www.susaventurefellows.com/
+  eligibility: Students and operators interested in angel or venture investing
+  status: unknown
+  typical_open: Jun–Sep
+  note: Site still shows the 2025 cohort, with a "Get notified" form.
+  verified: 2026-12-12
+
+- name: Silicon Valley Fellowship
+  org: SV Fellow
+  bucket: Entrepreneurship
+  url: https://www.svfellow.com/
+  eligibility: Students, graduates and founders; ~1% acceptance; Next Gen Fund may cover costs
+  class_years: [2027, 2028, 2029, 2030]
+  status: open
+  deadline: 2027-02-12
+  typical_open: Rolling, several batches a year
+  note: Next batch is Mar 24–28, 2027 in SF, with rolling selection. The Feb 12 deadline comes from a third-party listing.
+  verified: 2026-12-12

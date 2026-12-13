@@ -194,6 +194,30 @@ def run_forecast(raw, site_url):
     return ok
 
 
+def run_programs(raw, site_url):
+    """Early-career program tracker: writes programs.json and sends open / deadline alerts.
+
+    Returns False if an alert email failed."""
+    from . import programs
+    try:
+        data, ok = programs.run(raw, site_url, load_search(), deliver, email_configured())
+    except Exception as e:
+        # Never let the program tracker break the main scan. Keep last run's file so its alert history survives.
+        print(f"::error::Program tracker failed: {e}")
+        import traceback; traceback.print_exc()
+        try:
+            prev = programs.load_previous(site_url)
+            if prev:
+                (OUT / "programs.json").write_text(json.dumps(prev, separators=(",", ":")))
+        except Exception:
+            pass
+        return True
+    n_open = sum(1 for p in data["programs"] if p["status"] == "open")
+    print(f"Programs: {n_open}/{len(data['programs'])} open.")
+    (OUT / "programs.json").write_text(json.dumps(data, separators=(",", ":")))
+    return ok
+
+
 def test_email(site_url):
     """Sends the three newest roles from the live site, to check the email setup."""
     prev = load_previous(site_url)
@@ -221,6 +245,14 @@ def test_alert(site_url):
         subject, text, body = forecast.alert_email(level, items, site_url)
         deliver("[TEST] " + subject, text, body)
         print(f"Sent a test {level} alert.")
+    from . import programs
+    cy = programs.load_config(load_search())["class_year"]
+    sample = {"program": {"id": "test", "name": "Example Sophomore Program (TEST)", "bucket": "SWE early-ID",
+                          "url": site_url + "/programs.html", "eligibility": f"Class of {cy}", "deadline": None,
+                          "colorstack": False, "cost": False, "postings": []}}
+    subject, text, body = programs.alert_email("high", [sample], site_url, cy)
+    deliver("[TEST] " + subject, text, body)
+    print("Sent a test program alert.")
 
 
 def main():
@@ -258,7 +290,7 @@ def main():
         print("No new roles.")
 
     OUT.mkdir(exist_ok=True)
-    for page in ("index.html", "watch.html"):
+    for page in ("index.html", "watch.html", "programs.html"):
         shutil.copy(ROOT / "site" / page, OUT / page)
     try:
         if not run_forecast(raw, site_url):
@@ -274,6 +306,8 @@ def main():
                 (OUT / "forecast.json").write_text(json.dumps(prev, separators=(",", ":")))
         except Exception:
             pass
+    if not run_programs(raw, site_url):
+        email_failed = True
     data = {"updated": int(time.time()), "info": info,
             "jobs": [public_job(j) for j in sorted(jobs, key=lambda j: -(j.get("date_posted") or 0))],
             **state}

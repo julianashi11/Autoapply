@@ -125,6 +125,25 @@ def cloud_forecast():
     return _forecast["data"]
 
 
+_cloud_files = {}
+
+
+def cloud_file(name):
+    """Another JSON file the cloud scanner publishes (e.g. programs.json), cached for 2 minutes."""
+    c = _cloud_files.setdefault(name, {"at": 0, "data": None})
+    if time.time() - c["at"] > CLOUD_EVERY or not c["data"]:
+        site = (load_search(load_profile()).get("site_url") or "").rstrip("/")
+        req = urllib.request.Request(f"{site}/{name}?t={int(time.time())}",
+                                     headers={"User-Agent": "autoapply-local", "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                c.update(at=time.time(), data=json.load(resp))
+        except Exception:
+            if not c["data"]:
+                raise LookupError(f"{name} appears after the next cloud scan.")
+    return c["data"]
+
+
 def scan_locally():
     def progress(done, total):
         state["progress"] = [done, total]
@@ -399,8 +418,17 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if method == "GET" and path in ("/", "/index.html"):
                 return self._send(200, (STATIC / "index.html").read_bytes(), "text/html; charset=utf-8")
-            if method == "GET" and path == "/watch.html":
-                return self._send(200, (ROOT / "site" / "watch.html").read_bytes(), "text/html; charset=utf-8")
+            if method == "GET" and path in ("/watch.html", "/programs.html"):
+                return self._send(200, (ROOT / "site" / path[1:]).read_bytes(), "text/html; charset=utf-8")
+            if method == "GET" and path == "/programs.json":
+                try:
+                    return self._send(200, cloud_file("programs.json"))
+                except LookupError:
+                    # Not published by the cloud scanner yet: show the last checked statuses from programs.yaml.
+                    from . import programs
+                    cfg = programs.load_config(load_search(load_profile()))
+                    data, _, _ = programs.build(programs.load_programs(), {}, {}, {}, {}, cfg)
+                    return self._send(200, data)
             if method == "GET" and path == "/forecast.json":
                 return self._send(200, cloud_forecast())
             if method == "GET" and path == "/api/state":

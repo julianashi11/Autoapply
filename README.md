@@ -62,6 +62,25 @@ A posting counts as Summer 2028 when its title or tags say 2028, or when it has 
 appears after June 1, 2027. Edit `WATCHLIST` in `autoapply/forecast.py` to add or remove programs.
 To see what the alerts look like, run the workflow by hand with **test_alert** checked.
 
+## Early career programs
+
+The **Early career programs** tab (`programs.html` on the live page, or "Early programs" in the
+local app) tracks about 70 sophomore and first-year internships, early-ID summits, quant insight
+programs and fellowships (Microsoft Explore, Explore HRT, IMC Launchpad, SEO Tech Developer, and so on).
+Pick a class year at the top (yours is the default); "All levels" shows everything.
+
+For each program it shows whether it's open, the deadline, who's eligible, and when it usually opens.
+Each scan checks the company's job board for a matching posting, the community lists, and the
+program's own page. You get an email when a program opens:
+
+- 🚨 **Red:** it opened and it's open to your class year.
+- 🔔 **Amber:** it opened, but for other class years.
+- ⏰ **Blue:** an open program you qualify for closes within 5 days.
+
+The program list, with each one's last checked status, is in `programs.yaml`; edit it to add
+programs or update a status. Your class year is `programs.class_year` in `search.yaml`. The first
+cloud run emails one summary of everything already open for you.
+
 ## Setup
 
 ```sh

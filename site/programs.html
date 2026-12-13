@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Career Programs</title>
+<meta name="description" content="Sophomore internships, early-ID summits, quant insight programs and fellowships: which are open and when the rest open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#fff; --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e5e7ee; --soft:#f1f3f7;
+  --accent:#4f46e5; --accent2:#7c3aed; --accent-soft:#eef2ff;
+  --good:#047857; --good-bg:#ecfdf5;
+  --high:#dc2626; --high-bg:#fef2f2; --reg:#b45309; --reg-bg:#fffbeb; --flag:#7c3aed; --flag-bg:#f3e8ff;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b0d12; --panel:#151922; --ink:#e8ebf2; --ink2:#c3c9d6; --muted:#8a93a6; --line:#242a36; --soft:#1b202b;
+  --accent:#8b8cff; --accent2:#b28dff; --accent-soft:#1d2140;
+  --good:#4ade80; --good-bg:#0f2a1c;
+  --high:#f87171; --high-bg:#2c1414; --reg:#fbbf24; --reg-bg:#2a2110; --flag:#c4a1ff; --flag-bg:#261a3d;
+  --shadow:0 0 0 1px var(--line);
+}}
+:root[data-theme="dark"]{
+  --bg:#0b0d12; --panel:#151922; --ink:#e8ebf2; --ink2:#c3c9d6; --muted:#8a93a6; --line:#242a36; --soft:#1b202b;
+  --accent:#8b8cff; --accent2:#b28dff; --accent-soft:#1d2140; --good:#4ade80; --good-bg:#0f2a1c;
+  --high:#f87171; --high-bg:#2c1414; --reg:#fbbf24; --reg-bg:#2a2110; --flag:#c4a1ff; --flag-bg:#261a3d; --shadow:0 0 0 1px var(--line);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit}
+svg.i{width:15px;height:15px;flex:none;vertical-align:-2px}
+
+.hero{background:radial-gradient(1200px 300px at 10% -10%,color-mix(in srgb,var(--high) 14%,transparent),transparent),
+  radial-gradient(900px 260px at 90% -20%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{padding-top:18px;padding-bottom:22px}
+.tabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;margin-bottom:18px}
+.tabs a{border-radius:8px;padding:6px 14px;color:var(--muted);font-size:13px;font-weight:500}
+.tabs a:hover{text-decoration:none;color:var(--ink)}
+.tabs a.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--high),var(--accent2));display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:20px;height:20px}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:2px 0 0;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px 5px 11px;font-size:12.5px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.dot.stale{background:#d97706}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:12px}
+.stat.hot b{color:var(--high)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+h2{font-size:16px;margin:26px 2px 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 small{color:var(--muted);font-weight:500;font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 30px 7px 11px;outline:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+.list{display:grid;gap:10px}
+.card{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.high{border-color:color-mix(in srgb,var(--high) 45%,var(--line))}
+.card.high::before,.card.regular::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--high)}
+.card.regular::before{background:var(--reg)}
+.card.done{opacity:.55}
+.av{--h:220;width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;background:hsl(var(--h) 70% 94%);color:hsl(var(--h) 55% 32%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .av{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 75% 80%)}}
+.main{flex:1;min-width:0}
+.co{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.prog{color:var(--ink2);font-size:13.5px;margin:1px 0 7px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.badge.flag{background:var(--flag-bg);color:var(--flag)}
+.badge.high{background:var(--high);color:#fff}
+.badge.regular{background:var(--reg-bg);color:var(--reg)}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.status{flex:none;text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pill.open{background:var(--high);color:#fff}
+.pill.open .pd{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+.pill.waiting{background:var(--soft);color:var(--muted)}
+.pill.closed{background:var(--soft);color:var(--ink2)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.exp{font-size:12px;color:var(--muted);white-space:nowrap}
+.exp b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--panel);white-space:nowrap;color:var(--ink)}
+.btn.apply{background:var(--high);color:#fff;border-color:transparent}
+.btn.apply.regular{background:var(--reg)}
+.btn.apply:hover{filter:brightness(1.07);text-decoration:none}
+.btn.on{background:var(--good-bg);color:var(--good);border-color:transparent}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.empty b{color:var(--ink)}
+footer{color:var(--muted);font-size:12px;margin:26px 0 40px;line-height:1.6}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:22px}
+  .card{flex-wrap:wrap}
+  .status{flex-direction:row;flex-wrap:wrap;width:100%;padding-left:55px;align-items:center;justify-content:flex-start;text-align:left}
+}
+.badge.cs{background:#111827;color:#fff}
+.badge.cost{background:var(--reg-bg);color:var(--reg)}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.badge.no{background:var(--soft);color:var(--muted);text-decoration:line-through}
+.pill.unknown{background:var(--soft);color:var(--muted);border:1px dashed var(--line)}
+.pill.due{background:var(--accent-soft);color:var(--accent)}
+.note{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.note i{color:var(--muted);font-style:normal}
+.yr{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.bucket{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap top">
+  <nav class="tabs"><a href="index.html">Summer 2027 roles</a><a href="watch.html">Summer 2028 PM watch</a><a href="programs.html" class="on">Early career programs</a></nav>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+    <div><h1>Early Career Programs</h1><p class="tag">Sophomore internships, early-ID summits, quant insight days and fellowships: what's open, what's next, and an email when each one opens</p></div>
+  </div>
+  <div class="live"><span class="dot" id="dot"></span><span id="updated">Loading…</span></div>
+  <div class="yr"><span>Show programs for</span><div class="seg" id="year"></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--high)"></i>Opened and open to your class year (red email)</span>
+    <span><i class="sw" style="background:var(--reg)"></i>Opened for other class years (amber email)</span>
+    <span><i class="sw" style="background:var(--accent)"></i>Deadline within a few days (blue email)</span>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <h2>Open now <small id="openCount"></small></h2>
+  <div class="list" id="open"></div>
+
+  <h2>All programs <small id="allCount"></small></h2>
+  <div class="filters">
+    <div class="seg" id="bucket"></div>
+    <select id="status"><option value="">Any status</option><option value="open">Open now</option><option value="not_yet">Not open yet</option><option value="closed">Closed this cycle</option><option value="unknown">Unconfirmed</option></select>
+    <select id="sort"><option value="status">Open first</option><option value="name">A to Z</option></select>
+  </div>
+  <div class="list" id="all"><div class="empty">Loading…</div></div>
+
+  <footer>
+    <b>How it works.</b> Every scan (about every 10 minutes) checks each program three ways: the company's own job board where it has a
+    public one ("Job board watched"), the SimplifyJobs community lists, and the program's own page, read for wording like
+    "applications are open" or "applications closed". When a program goes from not open to open you get an email.
+    <br><b>Status</b> comes from the scan when it finds something, otherwise from the last manual check (date shown).
+    "Unconfirmed" means neither could tell; open the program page to check. Many program pages load with JavaScript and can't be read by the scan.
+    <br><b>Class years</b> are graduation years eligible this recruiting season. Programs that don't state one show under every year.
+    Edit <code>programs.yaml</code> to add programs or update their status; set your class year under <code>programs:</code> in <code>search.yaml</code>.
+  </footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D = null, bucket = "", year = null;
+let applied = {};
+try { applied = JSON.parse(localStorage.getItem("applied_programs") || "{}"); year = JSON.parse(localStorage.getItem("program_year") || "null"); } catch (e) {}
+const save = () => { try { localStorage.setItem("applied_programs", JSON.stringify(applied)); localStorage.setItem("program_year", JSON.stringify(year)); } catch (e) {} };
+const ago = ts => { if (!ts) return ""; const d = Date.now()/1000 - ts;
+  return d < 3600 ? Math.max(1, Math.round(d/60)) + "m ago" : d < 86400 ? Math.round(d/3600) + "h ago" : Math.round(d/86400) + "d ago"; };
+const fmt = s => s ? new Date(s + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "";
+const daysTo = s => s ? Math.ceil((Date.parse(s + "T23:59:59") - Date.now()) / 86400000) : null;
+const hue = n => { let h = 0; for (const ch of n || "") h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const initials = n => { const w = (n || "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/); return ((w[0]||"?")[0] + (w[1] ? w[1][0] : (w[0]||"")[1] || "")).toUpperCase(); };
+const ARROW = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const fits = p => year === "all" || !p.class_years.length || p.class_years.includes(year);
+const HOW = {board: "found on job board", list: "found on community list", page: "program page says open", verified: "", deadline: "deadline passed"};
+
+async function load(){
+  try {
+    const r = await fetch("programs.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+  } catch (e) {
+    $("#updated").textContent = "The program list appears after the next cloud scan.";
+    $("#all").innerHTML = '<div class="empty">No data yet. It is created by the next cloud scan (about 10 minutes).</div>';
+    $("#open").innerHTML = ""; return;
+  }
+  if (year === null) year = D.class_year;
+  const age = Date.now()/1000 - D.updated;
+  $("#dot").className = "dot" + (age > 3600 ? " stale" : "");
+  $("#updated").textContent = `Checked ${ago(D.updated)} · tracking ${D.programs.length} programs · ${D.season} season`;
+  const years = [...new Set(D.programs.flatMap(p => p.class_years))].sort();
+  $("#year").innerHTML = [...years.map(y => [y, y === D.class_year ? `Class of ${y} (you)` : `Class of ${y}`]), ["all", "All levels"]]
+    .map(([v, l]) => `<button data-v="${v}" class="${v === year ? "on" : ""}">${esc(l)}</button>`).join("");
+  const buckets = ["", ...new Set(D.programs.map(p => p.bucket))];
+  $("#bucket").innerHTML = buckets.map(c => `<button data-v="${esc(c)}" class="${c === bucket ? "on" : ""}">${esc(c || "All")}</button>`).join("");
+  render();
+}
+
+function pill(p){
+  const d = daysTo(p.deadline);
+  if (p.status === "open") return `<span class="pill open"><span class="pd"></span>OPEN${d !== null && d >= 0 ? ` · ${d}d left` : ""}</span>`;
+  if (p.status === "closed") return '<span class="pill closed">Closed this cycle</span>';
+  if (p.status === "not_yet") return '<span class="pill waiting">Not open yet</span>';
+  return '<span class="pill unknown">Unconfirmed</span>';
+}
+
+function card(p){
+  const done = !!applied[p.id], post = p.postings[0], link = post ? post.url : p.url;
+  const d = daysTo(p.deadline);
+  const yrs = p.class_years.length ? p.class_years.map(y => `<span class="badge ${y === D.class_year ? "good" : ""}">'${String(y).slice(2)}</span>`).join("") : '<span class="badge">class year not stated</span>';
+  const pg = p.page && p.page.changed && Date.now()/1000 - p.page.changed < 14 * 86400 ? `<span class="badge blue">page updated ${ago(p.page.changed)}</span>` : "";
+  return `<div class="card ${p.status === "open" ? (p.eligible === false ? "regular" : "high") : ""} ${done ? "done" : ""}">
+    <div class="av" style="--h:${hue(p.org)}">${esc(initials(p.org))}</div>
+    <div class="main">
+      <div class="bucket">${esc(p.bucket)}</div>
+      <div class="co">${esc(p.name)} ${p.colorstack ? '<span class="badge cs">ColorStack</span>' : ""} ${p.cost ? '<span class="badge cost">Has a cost</span>' : ""}
+        ${p.eligible === false ? '<span class="badge regular">Not your class year</span>' : ""}</div>
+      <div class="prog">${post ? `<a href="${esc(post.url)}" target="_blank" rel="noopener">${esc(post.title)}</a>` : esc(p.eligibility || "")}</div>
+      <div class="meta">${yrs}
+        ${p.tracked ? '<span class="badge good">Job board watched</span>' : p.page && p.page.status !== "error" ? '<span class="badge">Page watched</span>' : ""}
+        ${HOW[p.detected_by] && p.status === "open" ? `<span class="badge">${HOW[p.detected_by]}</span>` : ""}${pg}
+        ${p.typical_open ? `<span>Usually opens <b style="color:var(--ink)">${esc(p.typical_open)}</b></span>` : ""}</div>
+      ${p.note ? `<div class="note">${esc(p.note)}${p.verified ? ` <i>(checked ${fmt(p.verified)})</i>` : ""}</div>` : ""}
+    </div>
+    <div class="status">${pill(p)}
+      ${p.deadline && d !== null && d >= 0 ? `<span class="exp">Due <b>${fmt(p.deadline)}</b></span>` : ""}
+      ${link ? `<a class="btn ${p.status === "open" ? "apply" + (p.eligible === false ? " regular" : "") : ""}" href="${esc(link)}" target="_blank" rel="noopener">${p.status === "open" ? "Apply" : "Program page"} ${ARROW}</a>` : ""}
+      ${p.status === "open" ? `<button class="btn ${done ? "on" : ""}" data-id="${esc(p.id)}">${done ? "Applied ✓" : "Mark applied"}</button>` : ""}</div></div>`;
+}
+
+function render(){
+  if (!D) return;
+  $("#year").querySelectorAll("button").forEach(b => b.classList.toggle("on", String(b.dataset.v) === String(year)));
+  const mine = D.programs.filter(fits);
+  const open = mine.filter(p => p.status === "open").sort((a, b) => (daysTo(a.deadline) ?? 999) - (daysTo(b.deadline) ?? 999));
+  const soon = open.filter(p => { const d = daysTo(p.deadline); return d !== null && d >= 0 && d <= 30; });
+  $("#stats").innerHTML = [
+    [open.length, "open now", open.length ? "hot" : ""],
+    [soon.length, "due in the next 30 days", ""],
+    [mine.filter(p => p.status === "not_yet").length, "not open yet (alert on open)", ""],
+    [mine.length, year === "all" ? "programs tracked" : `programs for class of ${year}`, ""],
+  ].map(([n, l, c]) => `<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#openCount").textContent = open.length ? `${open.length} program${open.length === 1 ? "" : "s"}` : "";
+  $("#open").innerHTML = open.map(card).join("") || '<div class="empty"><b>Nothing open for this class year right now.</b><br>You\'ll get an email the moment one opens.</div>';
+
+  const st = $("#status").value, sort = $("#sort").value, rank = {open: 0, not_yet: 1, unknown: 2, closed: 3};
+  const rows = mine.filter(p => (!bucket || p.bucket === bucket) && (!st || p.status === st))
+    .sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : rank[a.status] - rank[b.status] || a.name.localeCompare(b.name));
+  $("#allCount").textContent = `${rows.length} program${rows.length === 1 ? "" : "s"}`;
+  $("#all").innerHTML = rows.map(card).join("") || '<div class="empty">No programs match.</div>';
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  const id = b.dataset.id; if (applied[id]) delete applied[id]; else applied[id] = Date.now(); save(); render();
+});
+$("#year").addEventListener("click", e => { const v = e.target.dataset.v; if (v === undefined) return;
+  year = v === "all" ? "all" : +v; save(); render(); });
+$("#bucket").addEventListener("click", e => { if (e.target.dataset.v === undefined) return; bucket = e.target.dataset.v;
+  $("#bucket").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === bucket)); render(); });
+["#status", "#sort"].forEach(s => $(s).addEventListener("input", render));
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
