@@ -105,12 +105,52 @@ def _greenhouse_eu(slug):
                "posted": direct._iso(j.get("first_published") or j.get("updated_at") or "")}
 
 
-FETCHERS = {**direct.FETCHERS, "greenhouse_eu": _greenhouse_eu}
+def _avature(host, search_text):
+    """Avature careers sites (e.g. bloomberg.avature.net): keyword job search plus the events list."""
+    link = re.compile(r'<a[^>]+href="(https://' + re.escape(host) +
+                      r'/(?:careers/JobDetail|events/EventDetail)[^"]+)"[^>]*>\s*([^<]{3,200}?)\s*</a>')
+    def get(url):
+        for attempt in range(2):
+            try:
+                time.sleep(1.5)   # Avature throttles bursts of requests
+                req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    return resp.read().decode("utf-8", "replace")
+            except (urllib.error.URLError, TimeoutError):
+                if attempt:
+                    raise
+                time.sleep(10)
+
+    seen = set()
+
+    def parse(body):
+        out = []
+        for href, title in link.findall(body):
+            title, href = html.unescape(title).strip(), html.unescape(href)
+            if href in seen or re.fullmatch(r"apply|find out more\s*>?|learn more", title, re.I):
+                continue
+            seen.add(href)
+            out.append({"title": title, "url": href, "canon": href, "locations": [], "posted": None})
+        return out
+
+    yield from parse(get(f"https://{host}/events/EventsList?jobRecordsPerPage=50"))
+    for term in [t.strip() for t in (search_text or "").split(",") if t.strip()]:
+        q = urllib.request.quote(term)
+        for offset in (0, 12, 24):
+            body = get(f"https://{host}/careers/SearchJobs/{q}?jobRecordsPerPage=12&jobOffset={offset}")
+            yield from parse(body)
+            if len(set(link.findall(body))) < 24:   # a full page has 12 jobs, each linked twice
+                break
+
+
+FETCHERS = {**direct.FETCHERS, "greenhouse_eu": _greenhouse_eu, "avature": None}
 
 
 def _board_posts(ats, slug, search_text):
     if ats == "workday":
         return list(_workday_search(slug, search_text))
+    if ats == "avature":
+        return list(_avature(slug, search_text))
     return list(FETCHERS[ats](slug))
 
 
@@ -134,20 +174,34 @@ def scan_boards(programs):
         except Exception as e:
             print(f"::warning::program board {ats}:{slug}: {e}")
             return key, None
-    keys = {(ats, slug, p.get("search") or p["name"].split()[-1]) if ats == "workday" else (ats, slug, "")
-            for p, rx, ats, slug in jobs}
+    # Avature: one fetch per site, searching every term any program asks for.
+    av_terms = {}
+    for p, rx, ats, slug in jobs:
+        if ats == "avature":
+            av_terms.setdefault(slug, set()).update(t.strip() for t in (p.get("search") or "").split(",") if t.strip())
+
+    def key_of(p, ats, slug):
+        if ats == "avature":
+            return (ats, slug, ", ".join(sorted(av_terms[slug])))
+        return (ats, slug, p.get("search") or p["name"].split()[-1]) if ats == "workday" else (ats, slug, "")
+    keys = {key_of(p, ats, slug) for p, rx, ats, slug in jobs}
+    # Workday rate-limits across all its customers' sites (and the main scan just used it), so go one at a time.
     with ThreadPoolExecutor(8) as ex:
-        cache.update(ex.map(fetch, keys))
+        cache.update(ex.map(fetch, [k for k in keys if k[0] != "workday"]))
+    for k in sorted(k for k in keys if k[0] == "workday"):
+        time.sleep(3)
+        cache.update([fetch(k)])
 
     found, failed = {}, set()
     for p, rx, ats, slug in jobs:
-        key = (ats, slug, p.get("search") or p["name"].split()[-1]) if ats == "workday" else (ats, slug, "")
+        key = key_of(p, ats, slug)
         posts = cache.get(key)
         if posts is None:
             failed.add(p["id"])
             continue
         for x in posts:
-            if x.get("url") and rx.search(x.get("title") or ""):
+            locs = [l for l in x.get("locations") or [] if l]
+            if x.get("url") and rx.search(x.get("title") or "") and direct.is_us(locs, x["title"]):
                 found.setdefault(p["id"], []).append({
                     "id": x.get("canon") or x["url"], "title": x["title"], "url": x["url"],
                     "locations": [l for l in x.get("locations") or [] if l],
@@ -238,7 +292,7 @@ def _deadline_ts(p):
 def build(programs, boards, listings, pages, prev, cfg, failed_boards=()):
     """Status for every program, and the alerts to send. Returns (data, alerts)."""
     now = int(time.time())
-    first_run = not prev.get("programs")
+    first_run = not prev.get("programs") or bool(prev.get("digest_pending"))
     prev_by_id = {p["id"]: p for p in prev.get("programs") or []}
     alerted = dict(prev.get("alerted") or {})
     cy = cfg["class_year"]
@@ -321,6 +375,7 @@ KIND = {
     "high": ("#dc2626", "Open to your class"),
     "regular": ("#d97706", "Program opened"),
     "reminder": ("#2563eb", "Deadline soon"),
+    "digest": ("#4f46e5", "Open right now"),
 }
 
 
@@ -354,7 +409,6 @@ def alert_email(kind, alerts, site_url, class_year):
         subject = f"⏰ Closing soon: {who}"
         note = "Open programs you qualify for with a deadline in the next few days."
     else:
-        color, banner = "#4f46e5", "Open right now"
         subject = f"📋 {len(alerts)} early-career programs are open now for Class of {class_year}"
         note = "Tracking has started. These are already open; from now on you'll get an email the moment another one opens."
     body = (f"<div style='font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:640px'>"
@@ -399,9 +453,8 @@ def run(raw, site_url, search, deliver, email_on):
         except Exception as e:
             print(f"::error::{kind} program alert failed: {e}")
             ok = False
-            if first_run:   # try the digest again next run
-                data["alerted"] = {}
-                data["programs"] = []
+            if kind == "digest":   # keep the page; send the summary again next run
+                data["digest_pending"] = True
             for a in items:
                 pid = a["program"]["id"]
                 data["alerted"] = {k: v for k, v in data["alerted"].items()

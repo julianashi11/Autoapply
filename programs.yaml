@@ -330,17 +330,66 @@ programs:
   company: ^wells fargo
   title: sophomore
 
-- name: Bloomberg Engineering Accelerator
+- name: Bloomberg Sophomore Externship
+  org: Bloomberg
+  bucket: Early-ID summits
+  url: https://bloomberg.avature.net/careers/SearchJobs/externship
+  page_check: false
+  eligibility: Current sophomores; 3–4 days in person (NYC or SF) in May; mostly Analytics & Sales, sometimes engineering tracks
+  class_years: [2029]
+  status: not_yet
+  typical_open: January (closes late Feb–early Mar)
+  note: Participants often get accelerated final-round interviews for the junior-year internship. Also watch Handshake in early January for school-specific links.
+  verified: 2026-12-14
+  boards: [avature:bloomberg.avature.net]
+  search: sophomore, externship
+  company: ^bloomberg
+  title: sophomore|externship
+
+- name: Bloomberg First-Year Insights
+  org: Bloomberg
+  bucket: Early-ID summits
+  url: https://bloomberg.avature.net/careers/SearchJobs/insight
+  page_check: false
+  eligibility: First-year students; one-day NYC kick-off in April, then monthly virtual workshops through September
+  class_years: [2030]
+  status: not_yet
+  typical_open: Jan–Feb (deadline ~Mar 1)
+  note: Completing it gives early access to the sophomore externships.
+  verified: 2026-12-14
+  boards: [avature:bloomberg.avature.net]
+  search: insight
+  company: ^bloomberg
+  title: first[- ]year|insight
+
+- name: Bloomberg Spring Diversity & Tech Summits
+  org: Bloomberg
+  bucket: Early-ID summits
+  url: https://bloomberg.avature.net/events/EventsList
+  page_check: false
+  eligibility: Varies by summit (HBCU/HSI, Women in Technology, Launch cohorts); multi-day in NYC
+  status: not_yet
+  typical_open: January, for March–April summits
+  verified: 2026-12-14
+  boards: [avature:bloomberg.avature.net]
+  search: summit
+  company: ^bloomberg
+  title: summit|\blaunch\b|women in tech|hbcu|hsi
+
+- name: Bloomberg Engineering Accelerator & Tech Labs
   org: Bloomberg
   bucket: Early-ID summits
   url: https://www.bloomberg.com/company/early-careers/student-programs/
-  eligibility: Historically Black and Latinx CS students; fast-track to SWE intern interviews
-  status: unknown
-  typical_open: Fall (historically)
-  note: No current posting found.
-  verified: 2026-12-12
+  page_check: false
+  eligibility: Technical skill-building and interview prep; historically for Black and Latinx CS students; virtual or in person (NYC, London)
+  status: not_yet
+  typical_open: Jan–Feb (spring sessions)
+  note: Completing it fast-tracks you to SWE intern technical interviews.
+  verified: 2026-12-14
+  boards: [avature:bloomberg.avature.net]
+  search: accelerator
   company: ^bloomberg
-  title: accelerator
+  title: accelerator|tech ?lab
 
 - name: Goldman Sachs Emerging Leaders Series
   org: Goldman Sachs
@@ -605,6 +654,21 @@ programs:
   verified: 2026-12-12
   boards: [greenhouse:optiverus]
   title: futurefocus
+
+- name: Discover DRW
+  org: DRW
+  bucket: Quant / trading
+  url: https://job-boards.greenhouse.io/drweng/jobs/8470759
+  page_check: false
+  eligibility: Graduating Dec 2028–Jun 2029 at a US university; Technology (C++, Python or Java) or Trading track; Chicago, Apr 5–7, travel and hotel covered
+  class_years: [2029]
+  status: open
+  deadline: 2027-01-22
+  typical_open: Mid-December
+  note: Discover DRW Technology and Trading (Chicago) posted Dec 14, 2026. No finance knowledge required.
+  verified: 2026-12-15
+  boards: [greenhouse:drweng]
+  title: discover drw
 
 - name: SIG Discovery Day
   org: SIG
@@ -879,6 +943,9 @@ programs:
   typical_open: ~May (2026 closed ~Jul 12)
   note: The 2026 event page is closed. The 2027 opening date hasn't been announced.
   verified: 2026-12-12
+  boards: [avature:bloomberg.avature.net]
+  search: decoded
+  title: decoded
 
 # ---------------- Entrepreneurship / VC fellowships ----------------
 - name: Neo Scholars
