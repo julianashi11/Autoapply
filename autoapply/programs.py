@@ -263,6 +263,115 @@ def scan_pages(programs):
         return dict(ex.map(one, programs))
 
 
+# ---------- discovery: programs that aren't on the list ----------
+
+MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
+
+
+def _known(p_list):
+    """A function telling whether a posting belongs to a program already on the list."""
+    rules = []
+    for p in p_list:
+        if not p.get("title"):
+            continue
+        rx = re.compile(p["title"], re.I)
+        co = re.compile(p["company"], re.I) if p.get("company") else None
+        org = re.compile(r"\b" + re.escape(p["org"]) + r"\b", re.I) if p.get("org") else None
+        boards = {b.replace("greenhouse_eu:", "greenhouse:") for b in p["boards"]}
+        rules.append((rx, co, org, boards))
+
+    def known(company, title, board=None):
+        c = (company or "").strip()
+        board = (board or "").replace("greenhouse_eu:", "greenhouse:")
+        for rx, co, org, boards in rules:
+            if rx.search(title) and ((board and board in boards) or (co and co.search(c)) or (org and org.search(c))):
+                return True
+        return False
+    return known
+
+
+def _details(post):
+    """Graduation years and deadline from the posting text (Greenhouse only; others have no cheap detail API)."""
+    m = re.match(r"gh:(\d+)$", post.get("canon") or "")
+    board = post.get("board") or ""
+    if not m or not board.startswith("greenhouse"):
+        return {}
+    data = direct._get(f"https://boards-api.greenhouse.io/v1/boards/{board.split(':', 1)[1]}/jobs/{m.group(1)}")
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(data.get("content") or ""))))
+    text = text.replace("\xa0", " ")
+    text = re.sub(r"(20\d) (\d)\b", r"\1\2", text)   # "202 9" split by markup
+    years = set()
+    for g in re.finditer(r"graduat|class of", text, re.I):
+        years.update(int(y) for y in re.findall(r"\b(20[2-3]\d)\b", text[g.start(): g.end() + 140]))
+    years = {y for y in years if 2026 <= y <= 2032}
+    out = {}
+    if years:
+        out["class_years"] = list(range(min(years), max(years) + 1))
+    d = re.search(rf"deadline:?[^.]{{0,40}}?\b(({MONTHS})[a-z]*\.? \d{{1,2}},? 20\d\d)", text, re.I)
+    if d:
+        for fmt in ("%B %d, %Y", "%B %d %Y", "%b %d, %Y", "%b %d %Y", "%b. %d, %Y"):
+            try:
+                out["deadline"] = datetime.strptime(d.group(1), fmt).date().isoformat()
+                break
+            except ValueError:
+                pass
+    return out
+
+
+def discover(programs, raw_posts, listings, prev, now, max_details=40):
+    """Program-like postings at companies or programs not on the list. Returns {id: entry}."""
+    known = _known(programs)
+    start = datetime(int(season(now)[:4]), 7, 1, tzinfo=timezone.utc).timestamp()
+    old = {d["id"]: d for d in prev.get("discovered") or []}
+    found = {}
+
+    def add(company, title, url, locs, posted, source, post=None):
+        if not (direct.PROGRAM_RE.search(title) and not direct.NOT_PROGRAM_RE.search(title)):
+            return
+        if known(company, title, (post or {}).get("board")) or not direct.is_us(locs, title):
+            return
+        if posted and posted < start:
+            return      # an evergreen posting from before this recruiting season
+        key = "disc:" + hashlib.sha1(f"{company.lower()}|{title.lower()}".encode()).hexdigest()[:12]
+        e = found.get(key)
+        if e:
+            e["locations"] = sorted(set(e["locations"]) | set(locs))[:6]
+            return
+        found[key] = {"id": key, "company": company, "title": title, "url": url, "locations": locs[:6],
+                      "posted": int(posted) if posted else None, "source": source, "_post": post}
+
+    for p in raw_posts or []:
+        add(p.get("company") or "", p["title"], p["url"], [l for l in p.get("locations") or [] if l],
+            p.get("posted"), "board", p)
+    for x in listings or []:
+        if x.get("active") and x.get("is_visible", True):
+            add(x.get("company_name") or "", x.get("title") or "", x["url"], x.get("locations") or [],
+                x.get("date_posted"), "list")
+
+    budget = max_details
+    for key, e in found.items():
+        post = e.pop("_post")
+        prior = old.get(key) or {}
+        e["first_seen"] = prior.get("first_seen") or now
+        e["active"] = True
+        if "class_years" in prior or "deadline" in prior or prior.get("checked"):
+            e.update({k: prior[k] for k in ("class_years", "deadline", "checked") if k in prior})
+        elif post and budget > 0:
+            budget -= 1
+            try:
+                e.update(_details(post))
+            except Exception:
+                pass
+            e["checked"] = True
+    for key, d in old.items():   # keep recently closed ones on the page for a while
+        if key not in found and now - (d.get("last_active") or d.get("first_seen") or 0) < 30 * 86400:
+            found[key] = {**d, "active": False}
+    for e in found.values():
+        if e["active"]:
+            e["last_active"] = now
+    return found
+
+
 # ---------- the run ----------
 
 def load_previous(site_url):
@@ -376,18 +485,39 @@ KIND = {
     "regular": ("#d97706", "Program opened"),
     "reminder": ("#2563eb", "Deadline soon"),
     "digest": ("#4f46e5", "Open right now"),
+    "spotted": ("#7c3aed", "New program spotted"),
+    "spotted_digest": ("#7c3aed", "Programs spotted beyond your list"),
 }
+
+
+def _name(p):
+    return p.get("name") or f"{p['company']}: {p['title']}"
+
+
+def _link(p):
+    if p.get("postings"):
+        return p["postings"][0]["url"]
+    return p.get("url") or ""
+
+
+def _eligibility(p):
+    if p.get("eligibility"):
+        return p["eligibility"]
+    cy = p.get("class_years") or []
+    return f"Graduating {cy[0]}–{cy[-1]}" if len(cy) > 1 else f"Graduating {cy[0]}" if cy else "Class year not stated; check the posting"
 
 
 def _row(a, color):
     p = a["program"]
-    link = (p["postings"][0]["url"] if p["postings"] else p["url"]) or ""
-    title = p["postings"][0]["title"] if p["postings"] else p["name"]
-    extra = [p.get("eligibility") or "", f"Due {p['deadline']}" if p.get("deadline") else "",
-             "ColorStack access" if p["colorstack"] else "", "Has a cost" if p["cost"] else ""]
+    link = _link(p)
+    title = p["postings"][0]["title"] if p.get("postings") else p.get("title") or p["name"]
+    head = p.get("name") or p.get("company") or ""
+    where = ", ".join((p.get("locations") or [])[:2]) if not p.get("name") else ""
+    extra = [_eligibility(p), where, f"Due {p['deadline']}" if p.get("deadline") else "",
+             "ColorStack access" if p.get("colorstack") else "", "Has a cost" if p.get("cost") else ""]
     return (f"<tr><td style='padding:12px 0;border-bottom:1px solid #eee'>"
-            f"<span style='color:#666;font-size:11px;text-transform:uppercase;letter-spacing:.05em'>{html.escape(p.get('bucket') or '')}</span><br>"
-            f"<b style='font-size:15px'>{html.escape(p['name'])}</b><br>"
+            f"<span style='color:#666;font-size:11px;text-transform:uppercase;letter-spacing:.05em'>{html.escape(p.get('bucket') or 'Not on your list')}</span><br>"
+            f"<b style='font-size:15px'>{html.escape(head)}</b><br>"
             f"<span style='font-size:13px'>{html.escape(title)}</span><br>"
             f"<span style='color:#666;font-size:12px'>{html.escape(' · '.join(x for x in extra if x))}</span></td>"
             f"<td style='padding:12px 0;border-bottom:1px solid #eee;text-align:right;vertical-align:middle'>"
@@ -397,7 +527,7 @@ def _row(a, color):
 
 def alert_email(kind, alerts, site_url, class_year):
     color, banner = KIND[kind]
-    names = [a["program"]["name"] for a in alerts]
+    names = list(dict.fromkeys(a["program"].get("name") or a["program"]["company"] for a in alerts))
     who = ", ".join(names[:3]) + (f" +{len(names) - 3} more" if len(names) > 3 else "")
     if kind == "high":
         subject = f"🚨 Open for Class of {class_year}: {who}"
@@ -405,6 +535,14 @@ def alert_email(kind, alerts, site_url, class_year):
     elif kind == "regular":
         subject = f"🔔 Early-career program opened (other class years): {who}"
         note = f"These opened, but their stated class years don't include {class_year}. Check the eligibility line."
+    elif kind == "spotted":
+        subject = f"🆕 New early-career program spotted: {who}"
+        note = ("Found on a company job board or the community list, and not on your program list. "
+                "It looks like an early-career program (insight day, summit, sophomore program, fellowship…); check the eligibility line.")
+    elif kind == "spotted_digest":
+        subject = f"🆕 {len(alerts)} early-career programs spotted beyond your list"
+        note = ("Discovery has started: these are open now at companies that aren't on your list. "
+                "From now on you'll get an email for each new one.")
     elif kind == "reminder":
         subject = f"⏰ Closing soon: {who}"
         note = "Open programs you qualify for with a deadline in the next few days."
@@ -419,9 +557,7 @@ def alert_email(kind, alerts, site_url, class_year):
             f"<table style='width:100%;border-collapse:collapse'>{''.join(_row(a, color) for a in alerts)}</table>"
             f"<p style='color:#666;font-size:12px;margin-top:18px'><a href='{html.escape(site_url)}/programs.html'>"
             f"See every tracked program</a>.</p></div>")
-    text = "\n".join(f"{a['program']['name']} | {a['program'].get('eligibility') or ''} | "
-                     f"{(a['program']['postings'][0]['url'] if a['program']['postings'] else a['program']['url'])}"
-                     for a in alerts)
+    text = "\n".join(f"{_name(a['program'])} | {_eligibility(a['program'])} | {_link(a['program'])}" for a in alerts)
     return subject, text, body
 
 
@@ -435,6 +571,20 @@ def run(raw, site_url, search, deliver, email_on):
     boards, failed = scan_boards(programs)
     pages = scan_pages(programs)
     data, alerts, first_run = build(programs, boards, scan_listings(programs, listings), pages, prev, cfg, failed)
+
+    # Programs not on the list, spotted anywhere in the scan.
+    now = data["updated"]
+    disc = discover(programs, raw.get("program_posts"), listings, prev, now)
+    first_discovery = "discovered" not in prev
+    cy = cfg["class_year"]
+    for d in disc.values():
+        d["eligible"] = (cy in d["class_years"]) if d.get("class_years") else None
+        k = f"spotted:{d['id']}"
+        if d["active"] and k not in data["alerted"]:
+            data["alerted"][k] = now
+            if not first_run and not first_discovery and d["eligible"] is not False:
+                alerts.append({"kind": "spotted", "program": d})
+    data["discovered"] = sorted(disc.values(), key=lambda d: -(d.get("posted") or d["first_seen"]))
     ok = True
     if not email_on:
         if alerts:
@@ -444,6 +594,12 @@ def run(raw, site_url, search, deliver, email_on):
     if first_run:   # one summary of what's already open for you
         now_open = [{"program": p} for p in data["programs"] if p["status"] == "open" and p["eligible"] is not False]
         batches = [("digest", now_open)] if now_open else []
+    if first_discovery:   # first time discovery runs: one summary of what it found
+        spotted = [{"kind": "spotted", "program": d} for d in data["discovered"] if d["active"] and d["eligible"] is not False]
+        if spotted:
+            batches.append(("spotted_digest", spotted))
+    else:
+        batches.append(("spotted", [a for a in alerts if a["kind"] == "spotted"]))
     for kind, items in batches:
         if not items:
             continue
@@ -455,8 +611,10 @@ def run(raw, site_url, search, deliver, email_on):
             ok = False
             if kind == "digest":   # keep the page; send the summary again next run
                 data["digest_pending"] = True
+            if kind == "spotted_digest":
+                data.pop("discovered", None)
             for a in items:
                 pid = a["program"]["id"]
                 data["alerted"] = {k: v for k, v in data["alerted"].items()
-                                   if not (k.startswith(pid + ":") and v == data["updated"])}
+                                   if not ((k.startswith(pid + ":") or k == f"spotted:{pid}") and v == data["updated"])}
     return data, ok

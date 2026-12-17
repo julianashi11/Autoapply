@@ -77,6 +77,15 @@ program's own page. You get an email when a program opens:
 - 🔔 **Amber:** it opened, but for other class years.
 - ⏰ **Blue:** an open program you qualify for closes within 5 days.
 
+**Programs beyond the list:** every scan also looks at every posting on the ~2,200 company boards
+and the community lists for ones that look like early-career programs ("Discover <company>",
+insight days, summits, sophomore and first-year programs, launchpads, externships, fellowships)
+at companies not on your list. They show under "Spotted beyond your list", and each new one is
+emailed (🆕 purple) unless its stated graduation years exclude yours. Greenhouse postings are read for
+graduation years and deadlines. Click "Not relevant" to hide one. Roles outside SWE, PM, data and quant
+are skipped (`PROGRAM_RE` / `NOT_PROGRAM_RE` in `autoapply/direct.py`). Add a program to `programs.yaml`
+to track it by name.
+
 The program list, with each one's last checked status, is in `programs.yaml`; edit it to add
 programs or update a status. Your class year is `programs.class_year` in `search.yaml`. The first
 cloud run emails one summary of everything already open for you.

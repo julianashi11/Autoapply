@@ -36,6 +36,36 @@ NOT_SWE_RE = re.compile(
     r"support|help ?desk|technician|road|highway|traffic|bridge|survey|\bfield |molding",
     re.I,
 )
+# Early-career programs (insight days, summits, sophomore/first-year programs, fellowships), any company.
+PROGRAM_RE = re.compile(
+    r"sophomore|first[- ]year|freshm[ae]n|underclass|\bearly[- ]?id\b|early insights?|"
+    r"insights? (program|day|series|week|event|summit)|\bdiscover(y)? (day|program|week|series|event|summit)|"
+    r"^discover \w+|summit|launchpad|launch program|externship|^explore\b|explore (program|intern)|"
+    r"fellowship|immersion program|career prep|kick-?off program|spark program|jump ?start|"
+    r"\b(women|girls) in (tech|technology|trading|stem)\b|diversity (program|summit|fellowship)|"
+    r"\bhbcu\b|\bhsi\b|pre-?internship|early talent program|discovery program|"
+    r"sneak peek|class of 20\d\d|coffee chats?|\bacademy\b|open house|preview (day|program|event)|"
+    r"experience (day|program|week)|info(rmation)? session|early internship program|"
+    r"(networking|private|recruiting|campus|student|university) event|"
+    r"\b(spring|summer|winter|trading|coding|quant) camp\b|hackathon|"
+    r"(digital|trading|coding|case|quant|data|ai|tech) (competition|challenge)|"
+    r"scholarship|scholars program|connect 20\d\d|\b(qt|quant|trading|tech) connect\b",
+    re.I)
+NOT_PROGRAM_RE = re.compile(
+    r"senior|staff|principal|director|manager(?! intern)|head of|\blead\b|phd|ph\.d|post-?doc|postdoctoral|"
+    r"residen(cy|t)|clinical|medical|nurs|physician|pharm|new grad|full[- ]time|\bmba\b|experienced|"
+    r"vice president|\bvp\b|counsel|attorney|high school|teacher|sales (development|representative)|"
+    r"account executive|driver|warehouse|"
+    # Outside SWE / PM / data / quant: not worth an alert.
+    r"coach|tutor|journalis|reporter|aftercare|investigations|law enforcement|government relations|"
+    r"communications|field (operations|office)|monitoring, evaluation|assistantship|manufacturing|"
+    r"process engineer|mechanical|electrical|civil|chemical|biolog|chemist|\bpe\b|private equity|"
+    r"real estate|\bsales\b|accounting|\baudit\b|\btax\b|legal|\blaw\b|policy|nonprofit|ministry|"
+    r"hospitality|culinary|retail store|construction|"
+    # Staff who run programs, not the programs themselves.
+    r"recruiter|recruiting (program|coordinator|partner)|coordinator|instructor|teaching|\bdean\b|"
+    r"marketer|marketing|strategist|specialist|photographer|volunteer|equipment|librarian",
+    re.I)
 OTHER_TERM_RE = re.compile(r"\b(fall|autumn|spring|winter)\b", re.I)
 YEAR_RE = re.compile(r"\b20(2\d)\b")
 
@@ -324,10 +354,12 @@ FETCHERS = {
 
 # ---------- scan ----------
 
-def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None, time_limit=10 * 60):
+def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None, time_limit=10 * 60,
+         program_raw=None):
     """Scan every board. Returns (jobs, number of boards that couldn't be read).
 
-    If raw is a list, every product internship found (any term) is added to it, for the Summer 2028 watch."""
+    If raw is a list, every product internship found (any term) is added to it, for the Summer 2028 watch.
+    If program_raw is a list, every posting that looks like an early-career program is added to it."""
     term_year = int(re.search(r"20\d\d", search["term"]).group(0))
     posted_after = datetime.fromisoformat(
         str(search.get("direct_posted_after") or f"{term_year - 1}-06-01")
@@ -377,6 +409,10 @@ def scan(boards, search, workers=24, workday_workers=4, progress=None, raw=None,
             for p in posts:
                 if not p.get("url") or not p.get("canon"):
                     continue
+                if (program_raw is not None and PROGRAM_RE.search(p["title"])
+                        and not NOT_PROGRAM_RE.search(p["title"])):
+                    program_raw.append(dict(p, board=f"{key[0]}:{key[1]}",
+                                            company=name or p["company"] or key[1].split("/")[-1].replace("-", " ").title()))
                 if raw is not None and PM_RE.search(p["title"]) and INTERN_RE.search(p["title"]):
                     raw.append(dict(p, company=name or p["company"] or key[1].split("/")[-1].replace("-", " ").title()))
                 track = classify(p["title"], tracks)

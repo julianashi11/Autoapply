@@ -99,9 +99,10 @@ def collect(search, progress=None, raw=None):
     for extra in (direct.seed_boards(), watch, direct.parse_extra(search.get("extra_boards"))):
         boards.update({k: v for k, v in extra.items() if k not in boards})
     pm_posts = [] if raw is not None else None
-    direct_jobs, failed = direct.scan(boards, search, progress=progress, raw=pm_posts)
+    program_posts = [] if raw is not None else None
+    direct_jobs, failed = direct.scan(boards, search, progress=progress, raw=pm_posts, program_raw=program_posts)
     if raw is not None:
-        raw.update(listings=listings, pm_posts=pm_posts, boards=set(boards))
+        raw.update(listings=listings, pm_posts=pm_posts, program_posts=program_posts, boards=set(boards))
 
     merged = {j["canon"]: j for j in direct_jobs}
     out = []

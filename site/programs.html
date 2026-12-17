@@ -143,6 +143,11 @@ footer{color:var(--muted);font-size:12px;margin:26px 0 40px;line-height:1.6}
   <h2>Open now <small id="openCount"></small></h2>
   <div class="list" id="open"></div>
 
+  <h2>Spotted beyond your list <small id="spotCount"></small></h2>
+  <p style="margin:-4px 2px 10px;color:var(--muted);font-size:12.5px">Program-like postings (insight days, summits, sophomore and first-year programs, fellowships) found on any of the ~2,200 company boards or the community lists, at companies not on your list. Each new one is emailed to you.
+    <a href="#" id="showHidden"></a></p>
+  <div class="list" id="spotted"></div>
+
   <h2>All programs <small id="allCount"></small></h2>
   <div class="filters">
     <div class="seg" id="bucket"></div>
@@ -165,9 +170,11 @@ footer{color:var(--muted);font-size:12px;margin:26px 0 40px;line-height:1.6}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let D = null, bucket = "", year = null;
-let applied = {};
-try { applied = JSON.parse(localStorage.getItem("applied_programs") || "{}"); year = JSON.parse(localStorage.getItem("program_year") || "null"); } catch (e) {}
-const save = () => { try { localStorage.setItem("applied_programs", JSON.stringify(applied)); localStorage.setItem("program_year", JSON.stringify(year)); } catch (e) {} };
+let applied = {}, hidden = {}, showHidden = false;
+try { applied = JSON.parse(localStorage.getItem("applied_programs") || "{}"); year = JSON.parse(localStorage.getItem("program_year") || "null");
+      hidden = JSON.parse(localStorage.getItem("hidden_spotted") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("applied_programs", JSON.stringify(applied)); localStorage.setItem("program_year", JSON.stringify(year));
+  localStorage.setItem("hidden_spotted", JSON.stringify(hidden)); } catch (e) {} };
 const ago = ts => { if (!ts) return ""; const d = Date.now()/1000 - ts;
   return d < 3600 ? Math.max(1, Math.round(d/60)) + "m ago" : d < 86400 ? Math.round(d/3600) + "h ago" : Math.round(d/86400) + "d ago"; };
 const fmt = s => s ? new Date(s + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "";
@@ -175,7 +182,26 @@ const daysTo = s => s ? Math.ceil((Date.parse(s + "T23:59:59") - Date.now()) / 8
 const hue = n => { let h = 0; for (const ch of n || "") h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
 const initials = n => { const w = (n || "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/); return ((w[0]||"?")[0] + (w[1] ? w[1][0] : (w[0]||"")[1] || "")).toUpperCase(); };
 const ARROW = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-const fits = p => year === "all" || !p.class_years.length || p.class_years.includes(year);
+const fits = p => year === "all" || !(p.class_years || []).length || p.class_years.includes(year);
+const tsDay = ts => ts ? new Date(ts * 1000).toLocaleDateString(undefined, {month: "short", day: "numeric"}) : "";
+
+function spotCard(d){
+  const done = !!applied[d.id], dl = daysTo(d.deadline), yrs = d.class_years || [];
+  const yb = yrs.length ? (yrs.length > 1 ? `<span class="badge ${yrs.includes(D.class_year) ? "good" : ""}">grad ${yrs[0]}–${String(yrs[yrs.length-1]).slice(2)}</span>` : `<span class="badge ${yrs[0] === D.class_year ? "good" : ""}">grad ${yrs[0]}</span>`) : '<span class="badge">class year not stated</span>';
+  return `<div class="card ${d.eligible === false ? "" : "regular"} ${done ? "done" : ""}" style="${d.eligible === false ? "" : "--reg:var(--accent2)"}">
+    <div class="av" style="--h:${hue(d.company)}">${esc(initials(d.company))}</div>
+    <div class="main">
+      <div class="bucket">New · not on your list</div>
+      <div class="co">${esc(d.company)} ${d.eligible === false ? '<span class="badge regular">Not your class year</span>' : ""}</div>
+      <div class="prog"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></div>
+      <div class="meta">${yb}<span>${(() => { const t = (d.locations || []).slice(0, 2).join(" · "); return esc(t.length > 60 ? t.slice(0, 57) + "…" : t); })()}${(d.locations || []).length > 2 ? ` +${d.locations.length - 2}` : ""}</span>
+        <span class="badge">${d.posted ? "posted " + tsDay(d.posted) : "found " + ago(d.first_seen)}</span>
+        <span class="badge">${d.source === "board" ? "company job board" : "community list"}</span></div></div>
+    <div class="status">${dl !== null && dl >= 0 ? `<span class="pill due">Due ${fmt(d.deadline)}</span>` : ""}
+      <a class="btn apply" style="background:var(--accent2)" href="${esc(d.url)}" target="_blank" rel="noopener">Apply ${ARROW}</a>
+      <button class="btn ${done ? "on" : ""}" data-id="${esc(d.id)}">${done ? "Applied ✓" : "Mark applied"}</button>
+      <button class="btn" data-hide="${esc(d.id)}">${hidden[d.id] ? "Unhide" : "Not relevant"}</button></div></div>`;
+}
 const HOW = {board: "found on job board", list: "found on community list", page: "program page says open", verified: "", deadline: "deadline passed"};
 
 async function load(){
@@ -247,6 +273,13 @@ function render(){
   $("#openCount").textContent = open.length ? `${open.length} program${open.length === 1 ? "" : "s"}` : "";
   $("#open").innerHTML = open.map(card).join("") || '<div class="empty"><b>Nothing open for this class year right now.</b><br>You\'ll get an email the moment one opens.</div>';
 
+  const spot = (D.discovered || []).filter(d => d.active && fits(d));
+  const shown = spot.filter(d => showHidden || !hidden[d.id]);
+  const nHidden = spot.length - spot.filter(d => !hidden[d.id]).length;
+  $("#spotCount").textContent = shown.length ? `${shown.length} posting${shown.length === 1 ? "" : "s"}` : "";
+  $("#showHidden").textContent = nHidden ? (showHidden ? "Hide the ones marked not relevant" : `Show ${nHidden} marked not relevant`) : "";
+  $("#spotted").innerHTML = shown.map(spotCard).join("") || `<div class="empty">${D.discovered ? "Nothing new spotted for this class year right now." : "Discovery starts with the next cloud scan."}</div>`;
+
   const st = $("#status").value, sort = $("#sort").value, rank = {open: 0, not_yet: 1, unknown: 2, closed: 3};
   const rows = mine.filter(p => (!bucket || p.bucket === bucket) && (!st || p.status === st))
     .sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : rank[a.status] - rank[b.status] || a.name.localeCompare(b.name));
@@ -255,6 +288,9 @@ function render(){
 }
 
 document.addEventListener("click", e => {
+  const h = e.target.closest("button[data-hide]");
+  if (h) { const id = h.dataset.hide; if (hidden[id]) delete hidden[id]; else hidden[id] = Date.now(); save(); render(); return; }
+  if (e.target.id === "showHidden") { e.preventDefault(); showHidden = !showHidden; render(); return; }
   const b = e.target.closest("button[data-id]"); if (!b) return;
   const id = b.dataset.id; if (applied[id]) delete applied[id]; else applied[id] = Date.now(); save(); render();
 });
